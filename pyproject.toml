@@ -1,0 +1,41 @@
+[project]
+name = "python-type-checking-tool-comparison"
+version = "0.1.0"
+description = "Compare Python type checkers (Pyrefly, ty, mypy, pyright) with real-world examples demonstrating differences in behavior and philosophy"
+readme = "README.md"
+authors = [
+    { name = "Chris Vaillancourt", email = "github@chrisvaillancourt.io" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+python-type-checking-tool-comparison = "python_type_checking_tool_comparison:main"
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyrefly>=0.51.0",
+    "ty>=0.0.14",
+]
+
+# Pyrefly configuration
+[tool.pyrefly]
+project-includes = ["src"]
+project-excludes = ["**/.[!/.]*", "**/__pycache__"]
+search-path = ["src"]
+python-version = "3.13"
+use-ignore-files = true
+
+[tool.pyrefly.errors]
+# Enable all errors by default (empty table means all enabled)
+
+# ty configuration
+[tool.ty.src]
+include = ["src"]
+
+[tool.ty.environment]
+python-version = "3.13"
