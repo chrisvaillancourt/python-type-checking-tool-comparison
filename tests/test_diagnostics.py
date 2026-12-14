@@ -256,3 +256,16 @@ def test_pyright_reveal_keeps_quotes_inside_the_type() -> None:
     )
     [diagnostic] = parse_pyright_json(output, ROOT)
     assert diagnostic.revealed == "Literal['dog']"
+
+
+def test_pyright_json_accepts_a_diagnostic_without_a_range() -> None:
+    output = json.dumps(
+        {
+            "generalDiagnostics": [
+                {"file": "/repo/cases/x.py", "severity": "error", "message": "Import cycle", "rule": "reportImportCycles"}
+            ]
+        }
+    )
+    assert parse_pyright_json(output, ROOT) == [
+        Diagnostic("cases/x.py", 0, "error", "reportImportCycles", "Import cycle", None)
+    ]

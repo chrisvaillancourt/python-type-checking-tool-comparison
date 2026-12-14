@@ -151,48 +151,73 @@ def executable(name: str) -> str:
 
 
 def _environment() -> dict[str, str]:
+    """The caller's environment, minus anything that changes checker output.
+
+    The Pyright PyPI wrapper otherwise prints a "new version available"
+    warning into its text output whenever a release newer than the pin exists.
+    Search-path variables would change what mypy and others resolve.
+    """
     environment = dict(os.environ)
     environment["NO_COLOR"] = "1"
-    for name in ("FORCE_COLOR", "CLICOLOR_FORCE", "TY_OUTPUT_FORMAT"):
+    environment["PYRIGHT_PYTHON_IGNORE_WARNINGS"] = "1"
+    for name in (
+        "FORCE_COLOR",
+        "CLICOLOR_FORCE",
+        "TY_OUTPUT_FORMAT",
+        "MYPYPATH",
+        "PYTHONPATH",
+        "PYTHONHOME",
+        "CONDA_PREFIX",
+    ):
         environment.pop(name, None)
     return environment
 
 
-def _run(arguments: list[str], root: Path) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        arguments,
-        cwd=root,
-        capture_output=True,
-        text=True,
-        env=_environment(),
-        timeout=TIMEOUT_SECONDS,
-        check=False,
-    )
-
-
-def checker_version(checker: Checker, root: Path) -> str:
-    result = _run([executable(checker.command[0]), "--version"], root)
-    return result.stdout.strip().splitlines()[0]
-
-
-def run_checker(checker: Checker, files: list[Path], root: Path) -> CheckerRun:
-    """Run `checker` on `files` (relative to `root`) and parse its output.
+def _run(checker: Checker, arguments: list[str], root: Path) -> subprocess.CompletedProcess[str]:
+    """Run a checker command; a timeout or an unexpected exit code raises `CheckerError`.
 
     Exit codes 0 and 1 mean "no errors" and "errors found" for every checker
     here; anything else is a crash or a usage error.
     """
+    try:
+        result = subprocess.run(
+            arguments,
+            cwd=root,
+            capture_output=True,
+            text=True,
+            env=_environment(),
+            timeout=TIMEOUT_SECONDS,
+            check=False,
+        )
+    except subprocess.TimeoutExpired as error:
+        raise CheckerError(f"{checker.id} timed out after {TIMEOUT_SECONDS} s") from error
+    if result.returncode not in (0, 1):
+        raise CheckerError(
+            f"{checker.id} exited with {result.returncode}:\n{result.stderr.strip() or result.stdout.strip()}"
+        )
+    return result
+
+
+def checker_version(checker: Checker, root: Path) -> str:
+    lines = _run(checker, [executable(checker.command[0]), "--version"], root).stdout.strip().splitlines()
+    if not lines:
+        raise CheckerError(f"{checker.id} --version printed nothing")
+    return lines[0]
+
+
+def run_checker(checker: Checker, files: list[Path], root: Path) -> CheckerRun:
+    """Run `checker` on `files` (relative to `root`) and parse its output."""
     arguments = [
         executable(checker.command[0]),
         *checker.command[1:],
         *checker.structured,
         *(file.as_posix() for file in files),
     ]
-    result = _run(arguments, root)
-    if result.returncode not in (0, 1):
-        raise CheckerError(
-            f"{checker.id} exited with {result.returncode}:\n{result.stderr.strip() or result.stdout.strip()}"
-        )
-    diagnostics = checker.parse(result.stdout, root)
+    result = _run(checker, arguments, root)
+    try:
+        diagnostics = checker.parse(result.stdout, root)
+    except (ValueError, KeyError, TypeError) as error:
+        raise CheckerError(f"could not parse {checker.id} output ({error!r}):\n{result.stdout[:2000]}") from error
     if not diagnostics:
         raise CheckerError(f"{checker.id} printed no diagnostics this tool could parse:\n{result.stdout[:2000]}")
     return CheckerRun(checker, checker_version(checker, root), diagnostics)
@@ -201,7 +226,7 @@ def run_checker(checker: Checker, files: list[Path], root: Path) -> CheckerRun:
 def run_sample(checker: Checker, file: Path, root: Path) -> str:
     """Return a checker's default human-readable output for one file."""
     arguments = [executable(checker.command[0]), *checker.command[1:], *checker.sample, file.as_posix()]
-    output = _run(arguments, root).stdout
+    output = _run(checker, arguments, root).stdout
     for prefix in {f"{root}{os.sep}", f"{os.path.realpath(root)}{os.sep}"}:
         output = output.replace(prefix, "")
     return output

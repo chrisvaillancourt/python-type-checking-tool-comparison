@@ -41,10 +41,8 @@ def case_result(case: Case, diagnostics: list[Diagnostic]) -> dict[str, Any]:
     for line in sorted(by_line):
         if line in probe_lines:
             continue
-        for diagnostic in by_line[line]:
-            entry = f"{line}: {_finding(diagnostic)}"
-            if diagnostic.severity != "info" and entry not in other:
-                other.append(entry)
+        findings = sorted({_finding(d) for d in by_line[line] if d.severity != "info"})
+        other.extend(f"{line}: {finding}" for finding in findings)
     return {"markers": markers, "other": other}
 
 

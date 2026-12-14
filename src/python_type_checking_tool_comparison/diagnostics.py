@@ -193,10 +193,13 @@ def parse_pyright_json(output: str, root: Path) -> list[Diagnostic]:
         if severity == "info":
             reveal = _PYRIGHT_REVEAL.match(message)
             revealed = reveal["type"] if reveal else None
+        # Pyright omits `range` for a diagnostic with an empty range; such a
+        # diagnostic is reported at line 0, which no case marker uses.
+        line = int(record["range"]["start"]["line"]) + 1 if "range" in record else 0
         diagnostics.append(
             Diagnostic(
                 _relative(record["file"], root),
-                int(record["range"]["start"]["line"]) + 1,
+                line,
                 severity,
                 record.get("rule"),
                 message,

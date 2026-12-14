@@ -53,3 +53,11 @@ def test_diff_snapshots_is_empty_when_equal_and_readable_when_not() -> None:
     diff = diff_snapshots(old, new)
     assert '-            "append": []' in diff
     assert '"error[x]"' in diff
+
+
+def test_case_result_sorts_other_diagnostics_within_a_line() -> None:
+    diagnostics = [
+        Diagnostic("cases/c1.py", 1, "warning", "b-rule", "x", None),
+        Diagnostic("cases/c1.py", 1, "error", "a-rule", "y", None),
+    ]
+    assert case_result(CASE, diagnostics)["other"] == ["1: error[a-rule]", "1: warning[b-rule]"]
