@@ -1,5 +1,7 @@
 # Update audit, 2026-12-14
 
+> **Status:** the updates this audit recommends were made the same day. The comparison now lives in [`type-checker-comparison.md`](type-checker-comparison.md), its tables are generated from [`results/snapshot.json`](../results/snapshot.json) by `typecompare`, and the demos became `cases/`. This file is kept as the record of what was wrong with the January version; paths below that mention `demos/` or `pyrefly-vs-ty-comparison.md` refer to the old layout.
+
 An audit of `docs/pyrefly-vs-ty-comparison.md` and its demos against the type checkers as they stand on 2026-12-14. The comparison was written in January 2026 against ty 0.0.8+ and Pyrefly 0.42+, and the project was set up on 2026-02-03 with ty 0.0.14 and Pyrefly 0.51.0. This file lists what changed, re-runs every snippet in the doc, and recommends updates.
 
 ## What this project is
