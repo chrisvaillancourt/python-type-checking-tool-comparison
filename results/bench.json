@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-12-14 19:08 UTC",
+  "date": "2026-12-14 19:38 UTC",
   "command": "uv run scripts/bench.py --skip-setup",
   "runs": 5,
   "warmup_runs": 1,
@@ -17,7 +17,7 @@
     "cores_efficiency": 4,
     "memory_gib": 64,
     "os": "macOS 27.2.1 (26B131)",
-    "power_source": "Battery Power"
+    "power_source": "AC Power"
   },
   "checkers": {
     "ty": "ty 1.4.0 (d4c667b08 2026-12-10)",
@@ -27,10 +27,10 @@
     "zuban": "zuban 0.11.2"
   },
   "version_command_seconds": {
-    "ty": 0.0056,
-    "pyrefly": 0.0054,
-    "mypy": 0.0819,
-    "pyright": 0.1267,
+    "ty": 0.0054,
+    "pyrefly": 0.0051,
+    "mypy": 0.0783,
+    "pyright": 0.1277,
     "zuban": 0.0042
   },
   "config_rule": "Project checker configs are ignored. Every run uses an explicit config file for the checker (ty.toml, pyrefly.toml, mypy.ini, pyrightconfig.json) written to a fresh temporary directory that is also the working directory. The file is empty except for paths: Pyrefly's lists the files to check, and Pyright's adds the import root to extraPaths. So each checker runs with its own defaults plus the benchmark's flags: the project's venv as the Python environment, Python 3.15, the project's import root as an extra search path (mypy finds it on its own), and Pyrefly's `default` preset (its no-config fallback, `basic`, skips unannotated function bodies). A project's own settings (for example black's [tool.mypy] strict options) would make the checkers do different amounts of work, and most projects configure only one checker.",
@@ -107,22 +107,22 @@
         "diagnostics": 13,
         "errors": 6,
         "warnings": 7,
-        "warmup_seconds": 0.0592,
+        "warmup_seconds": 0.0643,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 0.0496,
-          "median": 0.0513,
-          "max": 0.0553,
+          "min": 0.0489,
+          "median": 0.0506,
+          "max": 0.0541,
           "all": [
-            0.0496,
-            0.0529,
-            0.0513,
-            0.0553,
-            0.0499
+            0.0506,
+            0.0541,
+            0.0489,
+            0.0506,
+            0.0502
           ]
         },
-        "max_rss_mib": 125.8
+        "max_rss_mib": 125.0
       },
       "rich": {
         "exit_code": 1,
@@ -130,22 +130,22 @@
         "diagnostics": 45,
         "errors": 43,
         "warnings": 2,
-        "warmup_seconds": 0.0391,
+        "warmup_seconds": 0.0424,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 0.0406,
-          "median": 0.0419,
-          "max": 0.0429,
+          "min": 0.0393,
+          "median": 0.04,
+          "max": 0.0403,
           "all": [
-            0.0408,
-            0.0429,
-            0.0419,
-            0.0419,
-            0.0406
+            0.04,
+            0.0393,
+            0.0403,
+            0.0402,
+            0.0398
           ]
         },
-        "max_rss_mib": 112.5
+        "max_rss_mib": 112.2
       },
       "django": {
         "exit_code": 1,
@@ -153,22 +153,22 @@
         "diagnostics": 1898,
         "errors": 1883,
         "warnings": 15,
-        "warmup_seconds": 0.1866,
+        "warmup_seconds": 0.196,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 0.181,
-          "median": 0.192,
-          "max": 0.2349,
+          "min": 0.1942,
+          "median": 0.198,
+          "max": 0.2075,
           "all": [
-            0.1993,
-            0.2349,
-            0.181,
-            0.1879,
-            0.192
+            0.198,
+            0.2075,
+            0.2032,
+            0.1979,
+            0.1942
           ]
         },
-        "max_rss_mib": 304.0
+        "max_rss_mib": 303.2
       }
     },
     "pyrefly": {
@@ -178,22 +178,22 @@
         "diagnostics": 22,
         "errors": 11,
         "warnings": 11,
-        "warmup_seconds": 0.0988,
+        "warmup_seconds": 0.132,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 0.0956,
-          "median": 0.0999,
-          "max": 0.1123,
+          "min": 0.0948,
+          "median": 0.0979,
+          "max": 0.1024,
           "all": [
-            0.1001,
-            0.0999,
-            0.0956,
-            0.1123,
-            0.0991
+            0.0948,
+            0.1024,
+            0.0951,
+            0.0985,
+            0.0979
           ]
         },
-        "max_rss_mib": 162.2
+        "max_rss_mib": 161.8
       },
       "rich": {
         "exit_code": 1,
@@ -201,22 +201,22 @@
         "diagnostics": 37,
         "errors": 23,
         "warnings": 14,
-        "warmup_seconds": 0.0788,
+        "warmup_seconds": 0.0753,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 0.0792,
-          "median": 0.0875,
-          "max": 0.0911,
+          "min": 0.0729,
+          "median": 0.0803,
+          "max": 0.0895,
           "all": [
-            0.0792,
-            0.0911,
-            0.0889,
-            0.0875,
-            0.0865
+            0.0895,
+            0.0803,
+            0.0729,
+            0.0771,
+            0.0857
           ]
         },
-        "max_rss_mib": 123.1
+        "max_rss_mib": 123.7
       },
       "django": {
         "exit_code": 1,
@@ -224,22 +224,22 @@
         "diagnostics": 3167,
         "errors": 3154,
         "warnings": 13,
-        "warmup_seconds": 0.2132,
+        "warmup_seconds": 0.2016,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 0.2021,
-          "median": 0.2043,
-          "max": 0.2099,
+          "min": 0.2018,
+          "median": 0.2058,
+          "max": 0.21,
           "all": [
-            0.2099,
-            0.2056,
-            0.2021,
-            0.2042,
-            0.2043
+            0.2018,
+            0.2045,
+            0.2058,
+            0.2097,
+            0.21
           ]
         },
-        "max_rss_mib": 233.1
+        "max_rss_mib": 232.0
       }
     },
     "mypy": {
@@ -249,22 +249,22 @@
         "diagnostics": 5,
         "errors": 5,
         "warnings": 0,
-        "warmup_seconds": 0.9825,
+        "warmup_seconds": 0.9956,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 0.9595,
-          "median": 1.0133,
-          "max": 1.0563,
+          "min": 0.9676,
+          "median": 0.9728,
+          "max": 1.0041,
           "all": [
-            1.0133,
-            1.0522,
-            1.0563,
-            0.9595,
-            0.9714
+            0.9728,
+            1.0041,
+            0.9676,
+            0.9727,
+            0.9919
           ]
         },
-        "max_rss_mib": 185.9
+        "max_rss_mib": 186.2
       },
       "rich": {
         "exit_code": 1,
@@ -272,22 +272,22 @@
         "diagnostics": 16,
         "errors": 16,
         "warnings": 0,
-        "warmup_seconds": 0.7147,
+        "warmup_seconds": 0.6998,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 0.6927,
-          "median": 0.7286,
-          "max": 0.7433,
+          "min": 0.691,
+          "median": 0.6973,
+          "max": 0.7263,
           "all": [
-            0.6968,
-            0.7286,
-            0.7414,
-            0.7433,
-            0.6927
+            0.6973,
+            0.7263,
+            0.6975,
+            0.6949,
+            0.691
           ]
         },
-        "max_rss_mib": 136.6
+        "max_rss_mib": 136.8
       },
       "django": {
         "exit_code": 1,
@@ -295,22 +295,22 @@
         "diagnostics": 963,
         "errors": 963,
         "warnings": 0,
-        "warmup_seconds": 1.7122,
+        "warmup_seconds": 1.8552,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 1.6907,
-          "median": 1.7052,
-          "max": 1.7267,
+          "min": 1.6867,
+          "median": 1.7094,
+          "max": 1.8705,
           "all": [
-            1.7052,
-            1.7267,
-            1.6928,
-            1.6907,
-            1.7177
+            1.7653,
+            1.8705,
+            1.6867,
+            1.7094,
+            1.705
           ]
         },
-        "max_rss_mib": 298.4
+        "max_rss_mib": 298.3
       }
     },
     "pyright": {
@@ -320,22 +320,22 @@
         "diagnostics": 22,
         "errors": 16,
         "warnings": 6,
-        "warmup_seconds": 2.1159,
+        "warmup_seconds": 1.8487,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 1.867,
-          "median": 1.9006,
-          "max": 2.0286,
+          "min": 1.8159,
+          "median": 1.8631,
+          "max": 1.8943,
           "all": [
-            1.867,
-            1.9868,
-            1.8695,
-            2.0286,
-            1.9006
+            1.8525,
+            1.8631,
+            1.8859,
+            1.8159,
+            1.8943
           ]
         },
-        "max_rss_mib": 498.7
+        "max_rss_mib": 497.6
       },
       "rich": {
         "exit_code": 1,
@@ -343,22 +343,22 @@
         "diagnostics": 55,
         "errors": 48,
         "warnings": 7,
-        "warmup_seconds": 2.4995,
+        "warmup_seconds": 2.6693,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 2.532,
-          "median": 2.836,
-          "max": 2.9151,
+          "min": 2.5453,
+          "median": 2.6198,
+          "max": 3.1441,
           "all": [
-            2.532,
-            2.8656,
-            2.5382,
-            2.9151,
-            2.836
+            3.1441,
+            2.6198,
+            2.5903,
+            2.6265,
+            2.5453
           ]
         },
-        "max_rss_mib": 538.9
+        "max_rss_mib": 538.5
       },
       "django": {
         "exit_code": 1,
@@ -366,22 +366,22 @@
         "diagnostics": 3702,
         "errors": 3660,
         "warnings": 42,
-        "warmup_seconds": 7.1755,
+        "warmup_seconds": 7.4852,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 7.302,
-          "median": 7.3516,
-          "max": 7.5434,
+          "min": 7.4654,
+          "median": 7.7123,
+          "max": 7.8384,
           "all": [
-            7.5434,
-            7.4752,
-            7.3516,
-            7.3325,
-            7.302
+            7.5503,
+            7.7123,
+            7.4654,
+            7.7835,
+            7.8384
           ]
         },
-        "max_rss_mib": 1249.8
+        "max_rss_mib": 1244.5
       }
     },
     "zuban": {
@@ -391,22 +391,22 @@
         "diagnostics": 8,
         "errors": 8,
         "warnings": 0,
-        "warmup_seconds": 0.1494,
+        "warmup_seconds": 0.1728,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 0.1429,
-          "median": 0.1453,
-          "max": 0.1525,
+          "min": 0.1417,
+          "median": 0.1478,
+          "max": 0.1606,
           "all": [
-            0.144,
-            0.1453,
-            0.1466,
-            0.1525,
-            0.1429
+            0.1417,
+            0.1486,
+            0.1447,
+            0.1606,
+            0.1478
           ]
         },
-        "max_rss_mib": 80.9
+        "max_rss_mib": 82.7
       },
       "rich": {
         "exit_code": 1,
@@ -414,22 +414,22 @@
         "diagnostics": 37,
         "errors": 37,
         "warnings": 0,
-        "warmup_seconds": 0.9946,
+        "warmup_seconds": 0.9686,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 0.958,
-          "median": 0.9662,
-          "max": 0.9673,
+          "min": 0.9606,
+          "median": 0.9629,
+          "max": 0.9827,
           "all": [
-            0.9673,
-            0.9666,
-            0.9645,
-            0.9662,
-            0.958
+            0.9725,
+            0.9629,
+            0.9827,
+            0.9606,
+            0.9614
           ]
         },
-        "max_rss_mib": 81.9
+        "max_rss_mib": 82.2
       },
       "django": {
         "exit_code": 1,
@@ -437,22 +437,22 @@
         "diagnostics": 2805,
         "errors": 2805,
         "warnings": 0,
-        "warmup_seconds": 0.6253,
+        "warmup_seconds": 0.6133,
         "status": "ok",
         "runs": 5,
         "seconds": {
-          "min": 0.5644,
-          "median": 0.5719,
-          "max": 0.5905,
+          "min": 0.6013,
+          "median": 0.6027,
+          "max": 0.6157,
           "all": [
-            0.5763,
-            0.5719,
-            0.5718,
-            0.5644,
-            0.5905
+            0.6022,
+            0.6157,
+            0.6111,
+            0.6027,
+            0.6013
           ]
         },
-        "max_rss_mib": 183.3
+        "max_rss_mib": 182.4
       }
     }
   }

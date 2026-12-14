@@ -12,7 +12,7 @@ uv run scripts/bench.py            # clones into .bench/, then times every check
 uv run scripts/bench.py --render-only   # rebuild this page from results/bench.json
 ```
 
-Measured 2026-12-14 19:08 UTC. Command: `uv run scripts/bench.py --skip-setup`.
+Measured 2026-12-14 19:38 UTC. Command: `uv run scripts/bench.py --skip-setup`.
 
 ## Median wall time
 
@@ -20,11 +20,11 @@ Seconds, with the multiple of the fastest checker on that project in parentheses
 
 | Checker | black (small, 43 files) | rich (medium, 100 files) | django (large, 909 files) |
 |---|---:|---:|---:|
-| ty | 0.051 (1.0x) | 0.042 (1.0x) | 0.19 (1.0x) |
-| pyrefly | 0.100 (1.9x) | 0.087 (2.1x) | 0.20 (1.1x) |
-| mypy | 1.01 (19.8x) | 0.73 (17.4x) | 1.71 (8.9x) |
-| pyright | 1.90 (37.0x) | 2.84 (67.7x) | 7.35 (38.3x) |
-| zuban | 0.15 (2.8x) | 0.97 (23.1x) | 0.57 (3.0x) |
+| ty | 0.051 (1.0x) | 0.040 (1.0x) | 0.20 (1.0x) |
+| pyrefly | 0.098 (1.9x) | 0.080 (2.0x) | 0.21 (1.0x) |
+| mypy | 0.97 (19.2x) | 0.70 (17.4x) | 1.71 (8.6x) |
+| pyright | 1.86 (36.8x) | 2.62 (65.5x) | 7.71 (39.0x) |
+| zuban | 0.15 (2.9x) | 0.96 (24.1x) | 0.60 (3.0x) |
 
 ## Detail per project
 
@@ -36,11 +36,11 @@ Diagnostics are errors plus warnings as each checker reports them, with its defa
 
 | Checker | Min s | Median s | Max s | Max RSS MiB | Exit | Files checked | Diagnostics |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| ty | 0.050 | 0.051 | 0.055 | 125.8 | 1 | 43 | 13 |
-| pyrefly | 0.096 | 0.100 | 0.11 | 162.2 | 1 | 43 | 22 |
-| mypy | 0.96 | 1.01 | 1.06 | 185.9 | 1 | 43 | 5 |
-| pyright | 1.87 | 1.90 | 2.03 | 498.7 | 1 | 43 | 22 |
-| zuban | 0.14 | 0.15 | 0.15 | 80.9 | 1 | 43 | 8 |
+| ty | 0.049 | 0.051 | 0.054 | 125.0 | 1 | 43 | 13 |
+| pyrefly | 0.095 | 0.098 | 0.10 | 161.8 | 1 | 43 | 22 |
+| mypy | 0.97 | 0.97 | 1.00 | 186.2 | 1 | 43 | 5 |
+| pyright | 1.82 | 1.86 | 1.89 | 497.6 | 1 | 43 | 22 |
+| zuban | 0.14 | 0.15 | 0.16 | 82.7 | 1 | 43 | 8 |
 
 ### rich
 
@@ -48,11 +48,11 @@ Diagnostics are errors plus warnings as each checker reports them, with its defa
 
 | Checker | Min s | Median s | Max s | Max RSS MiB | Exit | Files checked | Diagnostics |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| ty | 0.041 | 0.042 | 0.043 | 112.5 | 1 | 100 | 45 |
-| pyrefly | 0.079 | 0.087 | 0.091 | 123.1 | 1 | 100 | 37 |
-| mypy | 0.69 | 0.73 | 0.74 | 136.6 | 1 | 100 | 16 |
-| pyright | 2.53 | 2.84 | 2.92 | 538.9 | 1 | 100 | 55 |
-| zuban | 0.96 | 0.97 | 0.97 | 81.9 | 1 | 100 | 37 |
+| ty | 0.039 | 0.040 | 0.040 | 112.2 | 1 | 100 | 45 |
+| pyrefly | 0.073 | 0.080 | 0.089 | 123.7 | 1 | 100 | 37 |
+| mypy | 0.69 | 0.70 | 0.73 | 136.8 | 1 | 100 | 16 |
+| pyright | 2.55 | 2.62 | 3.14 | 538.5 | 1 | 100 | 55 |
+| zuban | 0.96 | 0.96 | 0.98 | 82.2 | 1 | 100 | 37 |
 
 ### django
 
@@ -60,20 +60,20 @@ Diagnostics are errors plus warnings as each checker reports them, with its defa
 
 | Checker | Min s | Median s | Max s | Max RSS MiB | Exit | Files checked | Diagnostics |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| ty | 0.18 | 0.19 | 0.23 | 304.0 | 1 | 909 | 1898 |
-| pyrefly | 0.20 | 0.20 | 0.21 | 233.1 | 1 | 909 | 3167 |
-| mypy | 1.69 | 1.71 | 1.73 | 298.4 | 1 | 909 | 963 |
-| pyright | 7.30 | 7.35 | 7.54 | 1249.8 | 1 | 909 | 3702 |
-| zuban | 0.56 | 0.57 | 0.59 | 183.3 | 1 | 909 | 2805 |
+| ty | 0.19 | 0.20 | 0.21 | 303.2 | 1 | 909 | 1898 |
+| pyrefly | 0.20 | 0.21 | 0.21 | 232.0 | 1 | 909 | 3167 |
+| mypy | 1.69 | 1.71 | 1.87 | 298.3 | 1 | 909 | 963 |
+| pyright | 7.47 | 7.71 | 7.84 | 1244.5 | 1 | 909 | 3702 |
+| zuban | 0.60 | 0.60 | 0.62 | 182.4 | 1 | 909 | 2805 |
 
 ## Machine and versions
 
 - Machine: Apple M3 Max, 16 cores (12 performance, 4 efficiency), 64 GiB RAM, macOS 27.2.1 (26B131)
-- Power source during the run: Battery Power
+- Power source during the run: AC Power
 - Python 3.15 (project venvs: 3.15.3)
-- ty: `ty 1.4.0 (d4c667b08 2026-12-10)` (`--version` takes 0.006 s: startup cost)
+- ty: `ty 1.4.0 (d4c667b08 2026-12-10)` (`--version` takes 0.005 s: startup cost)
 - pyrefly: `pyrefly 1.5.3` (`--version` takes 0.005 s: startup cost)
-- mypy: `mypy 2.4.1 (compiled: yes)` (`--version` takes 0.082 s: startup cost)
+- mypy: `mypy 2.4.1 (compiled: yes)` (`--version` takes 0.078 s: startup cost)
 - pyright: `pyright 1.1.414` (`--version` takes 0.13 s: startup cost)
 - zuban: `zuban 0.11.2` (`--version` takes 0.004 s: startup cost)
 
