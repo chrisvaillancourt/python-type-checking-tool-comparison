@@ -1,0 +1,1178 @@
+{
+  "recorded": "2026-12-14",
+  "python_version": "3.15",
+  "checkers": {
+    "ty": {
+      "label": "ty",
+      "group": "core",
+      "settings": "defaults",
+      "version": "ty 1.4.0"
+    },
+    "pyrefly": {
+      "label": "Pyrefly",
+      "group": "core",
+      "settings": "`default` preset",
+      "version": "pyrefly 1.5.3"
+    },
+    "mypy": {
+      "label": "mypy",
+      "group": "core",
+      "settings": "defaults",
+      "version": "mypy 2.4.1"
+    },
+    "pyright": {
+      "label": "Pyright",
+      "group": "core",
+      "settings": "defaults (`standard` mode)",
+      "version": "pyright 1.1.414"
+    },
+    "zuban": {
+      "label": "Zuban",
+      "group": "core",
+      "settings": "defaults (`zuban check`)",
+      "version": "zuban 0.11.2"
+    },
+    "ty-return-inference": {
+      "label": "ty + return inference",
+      "group": "variant",
+      "settings": "`analysis.return-type-inference = \"always\"`",
+      "version": "ty 1.4.0"
+    },
+    "pyrefly-basic": {
+      "label": "Pyrefly basic preset",
+      "group": "variant",
+      "settings": "`basic` preset (what Pyrefly uses when it finds no configuration)",
+      "version": "pyrefly 1.5.3"
+    },
+    "zuban-mypy": {
+      "label": "Zuban mypy mode",
+      "group": "variant",
+      "settings": "`zuban mypy` (mypy-compatible mode)",
+      "version": "zuban 0.11.2"
+    },
+    "basedpyright": {
+      "label": "basedpyright",
+      "group": "variant",
+      "settings": "defaults (`recommended` mode); in maintenance mode since 2026-11-24",
+      "version": "basedpyright 1.40.2"
+    }
+  },
+  "cases": {
+    "d1_untyped_class_attrs": {
+      "title": "Untyped class attributes.",
+      "results": {
+        "ty": {
+          "markers": {
+            "`timeout = None`": "None | Unknown",
+            "assign an int to `timeout`": [],
+            "`retries = 3`": "int",
+            "assign a str to `retries`": [
+              "error[invalid-assignment]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly": {
+          "markers": {
+            "`timeout = None`": "Unknown | None",
+            "assign an int to `timeout`": [],
+            "`retries = 3`": "int",
+            "assign a str to `retries`": [
+              "error[bad-assignment]"
+            ]
+          },
+          "other": []
+        },
+        "mypy": {
+          "markers": {
+            "`timeout = None`": "None",
+            "assign an int to `timeout`": [
+              "error[assignment]"
+            ],
+            "`retries = 3`": "int",
+            "assign a str to `retries`": [
+              "error[assignment]"
+            ]
+          },
+          "other": []
+        },
+        "pyright": {
+          "markers": {
+            "`timeout = None`": "None",
+            "assign an int to `timeout`": [
+              "error[reportAttributeAccessIssue]"
+            ],
+            "`retries = 3`": "int",
+            "assign a str to `retries`": [
+              "error[reportAttributeAccessIssue]"
+            ]
+          },
+          "other": []
+        },
+        "zuban": {
+          "markers": {
+            "`timeout = None`": "Any | None",
+            "assign an int to `timeout`": [],
+            "`retries = 3`": "int",
+            "assign a str to `retries`": [
+              "error[assignment]"
+            ]
+          },
+          "other": []
+        },
+        "ty-return-inference": {
+          "markers": {
+            "`timeout = None`": "None | Unknown",
+            "assign an int to `timeout`": [],
+            "`retries = 3`": "int",
+            "assign a str to `retries`": [
+              "error[invalid-assignment]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly-basic": {
+          "markers": {
+            "`timeout = None`": "Unknown | None",
+            "assign an int to `timeout`": [],
+            "`retries = 3`": "int",
+            "assign a str to `retries`": []
+          },
+          "other": []
+        },
+        "zuban-mypy": {
+          "markers": {
+            "`timeout = None`": "None",
+            "assign an int to `timeout`": [
+              "error[assignment]"
+            ],
+            "`retries = 3`": "int",
+            "assign a str to `retries`": [
+              "error[assignment]"
+            ]
+          },
+          "other": []
+        },
+        "basedpyright": {
+          "markers": {
+            "`timeout = None`": "None",
+            "assign an int to `timeout`": [
+              "error[reportAttributeAccessIssue]"
+            ],
+            "`retries = 3`": "int",
+            "assign a str to `retries`": [
+              "error[reportAttributeAccessIssue]"
+            ]
+          },
+          "other": [
+            "12: warning[reportUnannotatedClassAttribute]",
+            "13: warning[reportUnannotatedClassAttribute]"
+          ]
+        }
+      }
+    },
+    "d2_container_inference": {
+      "title": "Container literal inference.",
+      "results": {
+        "ty": {
+          "markers": {
+            "`numbers.append(\"four\")`": [],
+            "`numbers` after the append": "list[str | int]",
+            "pass `numbers` to a `list[int]` parameter": [
+              "error[invalid-argument-type]"
+            ],
+            "append through an alias": [
+              "error[invalid-argument-type]"
+            ],
+            "`[]` then `.append(1)`": "list[int]"
+          },
+          "other": []
+        },
+        "pyrefly": {
+          "markers": {
+            "`numbers.append(\"four\")`": [
+              "error[bad-argument-type]"
+            ],
+            "`numbers` after the append": "list[int]",
+            "pass `numbers` to a `list[int]` parameter": [],
+            "append through an alias": [
+              "error[bad-argument-type]"
+            ],
+            "`[]` then `.append(1)`": "list[int]"
+          },
+          "other": []
+        },
+        "mypy": {
+          "markers": {
+            "`numbers.append(\"four\")`": [
+              "error[arg-type]"
+            ],
+            "`numbers` after the append": "list[int]",
+            "pass `numbers` to a `list[int]` parameter": [],
+            "append through an alias": [
+              "error[arg-type]"
+            ],
+            "`[]` then `.append(1)`": "list[int]"
+          },
+          "other": []
+        },
+        "pyright": {
+          "markers": {
+            "`numbers.append(\"four\")`": [
+              "error[reportArgumentType]"
+            ],
+            "`numbers` after the append": "list[int]",
+            "pass `numbers` to a `list[int]` parameter": [],
+            "append through an alias": [
+              "error[reportArgumentType]"
+            ],
+            "`[]` then `.append(1)`": "list[Unknown]"
+          },
+          "other": []
+        },
+        "zuban": {
+          "markers": {
+            "`numbers.append(\"four\")`": [
+              "error[arg-type]"
+            ],
+            "`numbers` after the append": "list[int]",
+            "pass `numbers` to a `list[int]` parameter": [],
+            "append through an alias": [
+              "error[arg-type]"
+            ],
+            "`[]` then `.append(1)`": "list[int]"
+          },
+          "other": []
+        },
+        "ty-return-inference": {
+          "markers": {
+            "`numbers.append(\"four\")`": [],
+            "`numbers` after the append": "list[str | int]",
+            "pass `numbers` to a `list[int]` parameter": [
+              "error[invalid-argument-type]"
+            ],
+            "append through an alias": [
+              "error[invalid-argument-type]"
+            ],
+            "`[]` then `.append(1)`": "list[int]"
+          },
+          "other": []
+        },
+        "pyrefly-basic": {
+          "markers": {
+            "`numbers.append(\"four\")`": [],
+            "`numbers` after the append": "list[int]",
+            "pass `numbers` to a `list[int]` parameter": [],
+            "append through an alias": [],
+            "`[]` then `.append(1)`": "list[Unknown]"
+          },
+          "other": []
+        },
+        "zuban-mypy": {
+          "markers": {
+            "`numbers.append(\"four\")`": [
+              "error[arg-type]"
+            ],
+            "`numbers` after the append": "list[int]",
+            "pass `numbers` to a `list[int]` parameter": [],
+            "append through an alias": [
+              "error[arg-type]"
+            ],
+            "`[]` then `.append(1)`": "list[int]"
+          },
+          "other": []
+        },
+        "basedpyright": {
+          "markers": {
+            "`numbers.append(\"four\")`": [
+              "error[reportArgumentType]"
+            ],
+            "`numbers` after the append": "list[int]",
+            "pass `numbers` to a `list[int]` parameter": [],
+            "append through an alias": [
+              "error[reportArgumentType]"
+            ],
+            "`[]` then `.append(1)`": "list[Unknown]"
+          },
+          "other": [
+            "26: warning[reportUnknownMemberType]"
+          ]
+        }
+      }
+    },
+    "d3_any_return_inference": {
+      "title": "Return type inference through `Any`.",
+      "results": {
+        "ty": {
+          "markers": {
+            "`to_text(123)`": "Unknown",
+            "`text + 1`": []
+          },
+          "other": []
+        },
+        "pyrefly": {
+          "markers": {
+            "`to_text(123)`": "str",
+            "`text + 1`": [
+              "error[unsupported-operation]"
+            ]
+          },
+          "other": []
+        },
+        "mypy": {
+          "markers": {
+            "`to_text(123)`": "Any",
+            "`text + 1`": []
+          },
+          "other": []
+        },
+        "pyright": {
+          "markers": {
+            "`to_text(123)`": "str",
+            "`text + 1`": [
+              "error[reportOperatorIssue]"
+            ]
+          },
+          "other": []
+        },
+        "zuban": {
+          "markers": {
+            "`to_text(123)`": "str",
+            "`text + 1`": [
+              "error[operator]"
+            ]
+          },
+          "other": []
+        },
+        "ty-return-inference": {
+          "markers": {
+            "`to_text(123)`": "str",
+            "`text + 1`": [
+              "error[unsupported-operator]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly-basic": {
+          "markers": {
+            "`to_text(123)`": "Unknown",
+            "`text + 1`": []
+          },
+          "other": []
+        },
+        "zuban-mypy": {
+          "markers": {
+            "`to_text(123)`": "Any",
+            "`text + 1`": []
+          },
+          "other": []
+        },
+        "basedpyright": {
+          "markers": {
+            "`to_text(123)`": "str",
+            "`text + 1`": [
+              "error[reportOperatorIssue]",
+              "warning[reportUnknownVariableType]"
+            ]
+          },
+          "other": [
+            "11: warning[reportAny]",
+            "11: warning[reportExplicitAny]",
+            "12: warning[reportAny]"
+          ]
+        }
+      }
+    },
+    "d4_heterogeneous_collection": {
+      "title": "Heterogeneous list literal.",
+      "results": {
+        "ty": {
+          "markers": {
+            "`items.pop(1)`": "int | str | None",
+            "`item * 2`": [
+              "error[unsupported-operator]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly": {
+          "markers": {
+            "`items.pop(1)`": "int | str | None",
+            "`item * 2`": [
+              "error[unsupported-operation]"
+            ]
+          },
+          "other": []
+        },
+        "mypy": {
+          "markers": {
+            "`items.pop(1)`": "object",
+            "`item * 2`": [
+              "error[operator]"
+            ]
+          },
+          "other": []
+        },
+        "pyright": {
+          "markers": {
+            "`items.pop(1)`": "Unknown",
+            "`item * 2`": []
+          },
+          "other": []
+        },
+        "zuban": {
+          "markers": {
+            "`items.pop(1)`": "int | str | None",
+            "`item * 2`": [
+              "error[operator]"
+            ]
+          },
+          "other": []
+        },
+        "ty-return-inference": {
+          "markers": {
+            "`items.pop(1)`": "int | str | None",
+            "`item * 2`": [
+              "error[unsupported-operator]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly-basic": {
+          "markers": {
+            "`items.pop(1)`": "int | str | None",
+            "`item * 2`": []
+          },
+          "other": []
+        },
+        "zuban-mypy": {
+          "markers": {
+            "`items.pop(1)`": "object",
+            "`item * 2`": [
+              "error[operator]"
+            ]
+          },
+          "other": []
+        },
+        "basedpyright": {
+          "markers": {
+            "`items.pop(1)`": "int | str | None",
+            "`item * 2`": [
+              "error[reportOptionalOperand]",
+              "warning[reportUnknownVariableType]"
+            ]
+          },
+          "other": []
+        }
+      }
+    },
+    "d5_intersection_negation": {
+      "title": "Intersection and negation types.",
+      "results": {
+        "ty": {
+          "markers": {
+            "`WithX | Other` after `hasattr(obj, \"x\")`": "WithX",
+            "`Base` after `not isinstance(obj, Sub)`": "Base & ~Sub",
+            "`A` after `isinstance(obj, B)`": "A & B"
+          },
+          "other": []
+        },
+        "pyrefly": {
+          "markers": {
+            "`WithX | Other` after `hasattr(obj, \"x\")`": "Other | WithX (_.x: int | Unknown)",
+            "`Base` after `not isinstance(obj, Sub)`": "Base",
+            "`A` after `isinstance(obj, B)`": "A & B"
+          },
+          "other": []
+        },
+        "mypy": {
+          "markers": {
+            "`WithX | Other` after `hasattr(obj, \"x\")`": "WithX | Other",
+            "`Base` after `not isinstance(obj, Sub)`": "Base",
+            "`A` after `isinstance(obj, B)`": "<subclass of \"A\" and \"B\">"
+          },
+          "other": []
+        },
+        "pyright": {
+          "markers": {
+            "`WithX | Other` after `hasattr(obj, \"x\")`": "WithX | Other",
+            "`Base` after `not isinstance(obj, Sub)`": "Base",
+            "`A` after `isinstance(obj, B)`": "<subclass of A and B>"
+          },
+          "other": []
+        },
+        "zuban": {
+          "markers": {
+            "`WithX | Other` after `hasattr(obj, \"x\")`": "WithX | Other",
+            "`Base` after `not isinstance(obj, Sub)`": "Base",
+            "`A` after `isinstance(obj, B)`": "<subclass of \"A\" and \"B\">"
+          },
+          "other": []
+        },
+        "ty-return-inference": {
+          "markers": {
+            "`WithX | Other` after `hasattr(obj, \"x\")`": "WithX",
+            "`Base` after `not isinstance(obj, Sub)`": "Base & ~Sub",
+            "`A` after `isinstance(obj, B)`": "A & B"
+          },
+          "other": []
+        },
+        "pyrefly-basic": {
+          "markers": {
+            "`WithX | Other` after `hasattr(obj, \"x\")`": "Other | WithX (_.x: int | Unknown)",
+            "`Base` after `not isinstance(obj, Sub)`": "Base",
+            "`A` after `isinstance(obj, B)`": "A & B"
+          },
+          "other": []
+        },
+        "zuban-mypy": {
+          "markers": {
+            "`WithX | Other` after `hasattr(obj, \"x\")`": "WithX | Other",
+            "`Base` after `not isinstance(obj, Sub)`": "Base",
+            "`A` after `isinstance(obj, B)`": "<subclass of \"A\" and \"B\">"
+          },
+          "other": []
+        },
+        "basedpyright": {
+          "markers": {
+            "`WithX | Other` after `hasattr(obj, \"x\")`": "WithX | Other",
+            "`Base` after `not isinstance(obj, Sub)`": "Base",
+            "`A` after `isinstance(obj, B)`": "<subclass of A and B>"
+          },
+          "other": []
+        }
+      }
+    },
+    "e1_error_message": {
+      "title": "Error message format.",
+      "results": {
+        "ty": {
+          "markers": {
+            "`add(1, \"hello\")`": [
+              "error[invalid-argument-type]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly": {
+          "markers": {
+            "`add(1, \"hello\")`": [
+              "error[bad-argument-type]"
+            ]
+          },
+          "other": []
+        },
+        "mypy": {
+          "markers": {
+            "`add(1, \"hello\")`": [
+              "error[arg-type]"
+            ]
+          },
+          "other": []
+        },
+        "pyright": {
+          "markers": {
+            "`add(1, \"hello\")`": [
+              "error[reportArgumentType]"
+            ]
+          },
+          "other": []
+        },
+        "zuban": {
+          "markers": {
+            "`add(1, \"hello\")`": [
+              "error[arg-type]"
+            ]
+          },
+          "other": []
+        },
+        "ty-return-inference": {
+          "markers": {
+            "`add(1, \"hello\")`": [
+              "error[invalid-argument-type]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly-basic": {
+          "markers": {
+            "`add(1, \"hello\")`": []
+          },
+          "other": []
+        },
+        "zuban-mypy": {
+          "markers": {
+            "`add(1, \"hello\")`": [
+              "error[arg-type]"
+            ]
+          },
+          "other": []
+        },
+        "basedpyright": {
+          "markers": {
+            "`add(1, \"hello\")`": [
+              "error[reportArgumentType]"
+            ]
+          },
+          "other": []
+        }
+      }
+    },
+    "f1_pydantic": {
+      "title": "Pydantic models.",
+      "results": {
+        "ty": {
+          "markers": {
+            "`\"1\"` for an `int` field (accepted at runtime)": [],
+            "missing required field `name`": [
+              "error[missing-argument]"
+            ],
+            "`User.model_validate(...)`": "User",
+            "`user.model_dump()`": "dict[str, Any]"
+          },
+          "other": []
+        },
+        "pyrefly": {
+          "markers": {
+            "`\"1\"` for an `int` field (accepted at runtime)": [],
+            "missing required field `name`": [
+              "error[missing-argument]"
+            ],
+            "`User.model_validate(...)`": "User",
+            "`user.model_dump()`": "dict[str, Any]"
+          },
+          "other": []
+        },
+        "mypy": {
+          "markers": {
+            "`\"1\"` for an `int` field (accepted at runtime)": [
+              "error[arg-type]"
+            ],
+            "missing required field `name`": [
+              "error[call-arg]"
+            ],
+            "`User.model_validate(...)`": "User",
+            "`user.model_dump()`": "dict[str, Any]"
+          },
+          "other": []
+        },
+        "pyright": {
+          "markers": {
+            "`\"1\"` for an `int` field (accepted at runtime)": [
+              "error[reportArgumentType]"
+            ],
+            "missing required field `name`": [
+              "error[reportCallIssue]"
+            ],
+            "`User.model_validate(...)`": "User",
+            "`user.model_dump()`": "Dict[str, Any]"
+          },
+          "other": []
+        },
+        "zuban": {
+          "markers": {
+            "`\"1\"` for an `int` field (accepted at runtime)": [
+              "error[arg-type]"
+            ],
+            "missing required field `name`": [
+              "error[call-arg]"
+            ],
+            "`User.model_validate(...)`": "User",
+            "`user.model_dump()`": "dict[str, Any]"
+          },
+          "other": []
+        },
+        "ty-return-inference": {
+          "markers": {
+            "`\"1\"` for an `int` field (accepted at runtime)": [],
+            "missing required field `name`": [
+              "error[missing-argument]"
+            ],
+            "`User.model_validate(...)`": "User",
+            "`user.model_dump()`": "dict[str, Any]"
+          },
+          "other": []
+        },
+        "pyrefly-basic": {
+          "markers": {
+            "`\"1\"` for an `int` field (accepted at runtime)": [],
+            "missing required field `name`": [],
+            "`User.model_validate(...)`": "User",
+            "`user.model_dump()`": "dict[str, Any]"
+          },
+          "other": []
+        },
+        "zuban-mypy": {
+          "markers": {
+            "`\"1\"` for an `int` field (accepted at runtime)": [
+              "error[arg-type]"
+            ],
+            "missing required field `name`": [
+              "error[call-arg]"
+            ],
+            "`User.model_validate(...)`": "User",
+            "`user.model_dump()`": "dict[str, Any]"
+          },
+          "other": []
+        },
+        "basedpyright": {
+          "markers": {
+            "`\"1\"` for an `int` field (accepted at runtime)": [
+              "error[reportArgumentType]",
+              "warning[reportUnusedCallResult]"
+            ],
+            "missing required field `name`": [
+              "error[reportCallIssue]",
+              "warning[reportUnusedCallResult]"
+            ],
+            "`User.model_validate(...)`": "User",
+            "`user.model_dump()`": "Dict[str, Any]"
+          },
+          "other": []
+        }
+      }
+    },
+    "g1_generics_variance": {
+      "title": "Generics and variance.",
+      "results": {
+        "ty": {
+          "markers": {
+            "`Holder[int]()` with no constructor argument": "int",
+            "call a type variable bounded by `Callable[[int], int]`": "int",
+            "`Reader[bool]` as `Reader[int]` (covariant)": [],
+            "`Cell[bool]` as `Cell[int]` (invariant)": [
+              "error[invalid-explicit-return]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly": {
+          "markers": {
+            "`Holder[int]()` with no constructor argument": "int",
+            "call a type variable bounded by `Callable[[int], int]`": "int",
+            "`Reader[bool]` as `Reader[int]` (covariant)": [],
+            "`Cell[bool]` as `Cell[int]` (invariant)": [
+              "error[bad-return]"
+            ]
+          },
+          "other": []
+        },
+        "mypy": {
+          "markers": {
+            "`Holder[int]()` with no constructor argument": "int",
+            "call a type variable bounded by `Callable[[int], int]`": "int",
+            "`Reader[bool]` as `Reader[int]` (covariant)": [],
+            "`Cell[bool]` as `Cell[int]` (invariant)": [
+              "error[return-value]"
+            ]
+          },
+          "other": []
+        },
+        "pyright": {
+          "markers": {
+            "`Holder[int]()` with no constructor argument": "int",
+            "call a type variable bounded by `Callable[[int], int]`": "int",
+            "`Reader[bool]` as `Reader[int]` (covariant)": [],
+            "`Cell[bool]` as `Cell[int]` (invariant)": [
+              "error[reportReturnType]"
+            ]
+          },
+          "other": []
+        },
+        "zuban": {
+          "markers": {
+            "`Holder[int]()` with no constructor argument": "int",
+            "call a type variable bounded by `Callable[[int], int]`": "int",
+            "`Reader[bool]` as `Reader[int]` (covariant)": [],
+            "`Cell[bool]` as `Cell[int]` (invariant)": [
+              "error[return-value]"
+            ]
+          },
+          "other": []
+        },
+        "ty-return-inference": {
+          "markers": {
+            "`Holder[int]()` with no constructor argument": "int",
+            "call a type variable bounded by `Callable[[int], int]`": "int",
+            "`Reader[bool]` as `Reader[int]` (covariant)": [],
+            "`Cell[bool]` as `Cell[int]` (invariant)": [
+              "error[invalid-explicit-return]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly-basic": {
+          "markers": {
+            "`Holder[int]()` with no constructor argument": "int",
+            "call a type variable bounded by `Callable[[int], int]`": "int",
+            "`Reader[bool]` as `Reader[int]` (covariant)": [],
+            "`Cell[bool]` as `Cell[int]` (invariant)": []
+          },
+          "other": []
+        },
+        "zuban-mypy": {
+          "markers": {
+            "`Holder[int]()` with no constructor argument": "int",
+            "call a type variable bounded by `Callable[[int], int]`": "int",
+            "`Reader[bool]` as `Reader[int]` (covariant)": [],
+            "`Cell[bool]` as `Cell[int]` (invariant)": [
+              "error[return-value]"
+            ]
+          },
+          "other": []
+        },
+        "basedpyright": {
+          "markers": {
+            "`Holder[int]()` with no constructor argument": "int",
+            "call a type variable bounded by `Callable[[int], int]`": "int",
+            "`Reader[bool]` as `Reader[int]` (covariant)": [],
+            "`Cell[bool]` as `Cell[int]` (invariant)": [
+              "error[reportReturnType]"
+            ]
+          },
+          "other": [
+            "11: error[reportUninitializedInstanceVariable]",
+            "30: warning[reportUnannotatedClassAttribute]"
+          ]
+        }
+      }
+    },
+    "n1_narrowing": {
+      "title": "Narrowing patterns.",
+      "results": {
+        "ty": {
+          "markers": {
+            "`config.flag` after `if getattr(config, \"flag\")`": "bool",
+            "`XY | RGB` after `len(value) == 2`": "tuple[float, float]",
+            "`Dog | Cat` after `pet.kind == \"dog\"`": "Dog"
+          },
+          "other": []
+        },
+        "pyrefly": {
+          "markers": {
+            "`config.flag` after `if getattr(config, \"flag\")`": "Literal[True]",
+            "`XY | RGB` after `len(value) == 2`": "tuple[float, float]",
+            "`Dog | Cat` after `pet.kind == \"dog\"`": "Dog (_.kind: Literal['dog'])"
+          },
+          "other": []
+        },
+        "mypy": {
+          "markers": {
+            "`config.flag` after `if getattr(config, \"flag\")`": "bool",
+            "`XY | RGB` after `len(value) == 2`": "tuple[float, float]",
+            "`Dog | Cat` after `pet.kind == \"dog\"`": "Dog"
+          },
+          "other": []
+        },
+        "pyright": {
+          "markers": {
+            "`config.flag` after `if getattr(config, \"flag\")`": "bool",
+            "`XY | RGB` after `len(value) == 2`": "tuple[float, float]",
+            "`Dog | Cat` after `pet.kind == \"dog\"`": "Dog"
+          },
+          "other": []
+        },
+        "zuban": {
+          "markers": {
+            "`config.flag` after `if getattr(config, \"flag\")`": "bool",
+            "`XY | RGB` after `len(value) == 2`": "tuple[float, float]",
+            "`Dog | Cat` after `pet.kind == \"dog\"`": "Dog"
+          },
+          "other": []
+        },
+        "ty-return-inference": {
+          "markers": {
+            "`config.flag` after `if getattr(config, \"flag\")`": "bool",
+            "`XY | RGB` after `len(value) == 2`": "tuple[float, float]",
+            "`Dog | Cat` after `pet.kind == \"dog\"`": "Dog"
+          },
+          "other": []
+        },
+        "pyrefly-basic": {
+          "markers": {
+            "`config.flag` after `if getattr(config, \"flag\")`": "Literal[True]",
+            "`XY | RGB` after `len(value) == 2`": "tuple[float, float]",
+            "`Dog | Cat` after `pet.kind == \"dog\"`": "Dog (_.kind: Literal['dog'])"
+          },
+          "other": []
+        },
+        "zuban-mypy": {
+          "markers": {
+            "`config.flag` after `if getattr(config, \"flag\")`": "bool",
+            "`XY | RGB` after `len(value) == 2`": "tuple[float, float]",
+            "`Dog | Cat` after `pet.kind == \"dog\"`": "Dog"
+          },
+          "other": []
+        },
+        "basedpyright": {
+          "markers": {
+            "`config.flag` after `if getattr(config, \"flag\")`": "bool",
+            "`XY | RGB` after `len(value) == 2`": "tuple[float, float]",
+            "`Dog | Cat` after `pet.kind == \"dog\"`": "Dog"
+          },
+          "other": [
+            "12: warning[reportUnannotatedClassAttribute]"
+          ]
+        }
+      }
+    },
+    "p1_python_315_features": {
+      "title": "Typing features new in Python 3.15.",
+      "results": {
+        "ty": {
+          "markers": {
+            "`int | MISSING` after `value is MISSING` returns": "int",
+            "`TypedDict` with `extra_items=int`": [],
+            "extra `int` item (valid)": [],
+            "extra `str` item (invalid)": [
+              "error[invalid-argument-type]"
+            ],
+            "pass `int | str` as `TypeForm[int | str]` (valid)": [],
+            "pass `bytes` as `TypeForm[int | str]` (invalid)": [
+              "error[invalid-argument-type]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly": {
+          "markers": {
+            "`int | MISSING` after `value is MISSING` returns": "int",
+            "`TypedDict` with `extra_items=int`": [],
+            "extra `int` item (valid)": [],
+            "extra `str` item (invalid)": [
+              "error[bad-assignment]"
+            ],
+            "pass `int | str` as `TypeForm[int | str]` (valid)": [],
+            "pass `bytes` as `TypeForm[int | str]` (invalid)": [
+              "error[bad-argument-type]"
+            ]
+          },
+          "other": []
+        },
+        "mypy": {
+          "markers": {
+            "`int | MISSING` after `value is MISSING` returns": "int",
+            "`TypedDict` with `extra_items=int`": [
+              "error[call-arg]"
+            ],
+            "extra `int` item (valid)": [
+              "error[typeddict-unknown-key]"
+            ],
+            "extra `str` item (invalid)": [
+              "error[typeddict-unknown-key]"
+            ],
+            "pass `int | str` as `TypeForm[int | str]` (valid)": [],
+            "pass `bytes` as `TypeForm[int | str]` (invalid)": [
+              "error[arg-type]"
+            ]
+          },
+          "other": []
+        },
+        "pyright": {
+          "markers": {
+            "`int | MISSING` after `value is MISSING` returns": "int",
+            "`TypedDict` with `extra_items=int`": [],
+            "extra `int` item (valid)": [],
+            "extra `str` item (invalid)": [
+              "error[reportAssignmentType]"
+            ],
+            "pass `int | str` as `TypeForm[int | str]` (valid)": [],
+            "pass `bytes` as `TypeForm[int | str]` (invalid)": [
+              "error[reportArgumentType]"
+            ]
+          },
+          "other": []
+        },
+        "zuban": {
+          "markers": {
+            "`int | MISSING` after `value is MISSING` returns": "int",
+            "`TypedDict` with `extra_items=int`": [],
+            "extra `int` item (valid)": [],
+            "extra `str` item (invalid)": [
+              "error[typeddict-item]"
+            ],
+            "pass `int | str` as `TypeForm[int | str]` (valid)": [],
+            "pass `bytes` as `TypeForm[int | str]` (invalid)": [
+              "error[arg-type]"
+            ]
+          },
+          "other": []
+        },
+        "ty-return-inference": {
+          "markers": {
+            "`int | MISSING` after `value is MISSING` returns": "int",
+            "`TypedDict` with `extra_items=int`": [],
+            "extra `int` item (valid)": [],
+            "extra `str` item (invalid)": [
+              "error[invalid-argument-type]"
+            ],
+            "pass `int | str` as `TypeForm[int | str]` (valid)": [],
+            "pass `bytes` as `TypeForm[int | str]` (invalid)": [
+              "error[invalid-argument-type]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly-basic": {
+          "markers": {
+            "`int | MISSING` after `value is MISSING` returns": "int",
+            "`TypedDict` with `extra_items=int`": [],
+            "extra `int` item (valid)": [],
+            "extra `str` item (invalid)": [],
+            "pass `int | str` as `TypeForm[int | str]` (valid)": [],
+            "pass `bytes` as `TypeForm[int | str]` (invalid)": []
+          },
+          "other": []
+        },
+        "zuban-mypy": {
+          "markers": {
+            "`int | MISSING` after `value is MISSING` returns": "int",
+            "`TypedDict` with `extra_items=int`": [],
+            "extra `int` item (valid)": [],
+            "extra `str` item (invalid)": [
+              "error[typeddict-item]"
+            ],
+            "pass `int | str` as `TypeForm[int | str]` (valid)": [],
+            "pass `bytes` as `TypeForm[int | str]` (invalid)": [
+              "error[arg-type]"
+            ]
+          },
+          "other": []
+        },
+        "basedpyright": {
+          "markers": {
+            "`int | MISSING` after `value is MISSING` returns": "int",
+            "`TypedDict` with `extra_items=int`": [],
+            "extra `int` item (valid)": [],
+            "extra `str` item (invalid)": [
+              "error[reportAssignmentType]"
+            ],
+            "pass `int | str` as `TypeForm[int | str]` (valid)": [],
+            "pass `bytes` as `TypeForm[int | str]` (invalid)": [
+              "error[reportArgumentType]"
+            ]
+          },
+          "other": []
+        }
+      }
+    },
+    "s1_conjoined_predicates": {
+      "title": "Conjoined predicates (soundness).",
+      "results": {
+        "ty": {
+          "markers": {
+            "combine the two predicates": [],
+            "`valid_batch`": "(Sized & Iterable[int], /) -> bool",
+            "call with a list (valid at runtime)": [],
+            "call with an iterator (TypeError at runtime)": [
+              "error[invalid-argument-type]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly": {
+          "markers": {
+            "combine the two predicates": [],
+            "`valid_batch`": "(Iterable[int] | Sized) -> bool",
+            "call with a list (valid at runtime)": [],
+            "call with an iterator (TypeError at runtime)": []
+          },
+          "other": []
+        },
+        "mypy": {
+          "markers": {
+            "combine the two predicates": [],
+            "`valid_batch`": "def (Never) -> bool",
+            "call with a list (valid at runtime)": [
+              "error[arg-type]"
+            ],
+            "call with an iterator (TypeError at runtime)": [
+              "error[arg-type]"
+            ]
+          },
+          "other": []
+        },
+        "pyright": {
+          "markers": {
+            "combine the two predicates": [
+              "error[reportArgumentType]"
+            ],
+            "`valid_batch`": "(Sized) -> bool",
+            "call with a list (valid at runtime)": [],
+            "call with an iterator (TypeError at runtime)": [
+              "error[reportArgumentType]"
+            ]
+          },
+          "other": []
+        },
+        "zuban": {
+          "markers": {
+            "combine the two predicates": [
+              "error[arg-type]"
+            ],
+            "`valid_batch`": "def (Any) -> bool",
+            "call with a list (valid at runtime)": [],
+            "call with an iterator (TypeError at runtime)": []
+          },
+          "other": []
+        },
+        "ty-return-inference": {
+          "markers": {
+            "combine the two predicates": [],
+            "`valid_batch`": "(Sized & Iterable[int], /) -> bool",
+            "call with a list (valid at runtime)": [],
+            "call with an iterator (TypeError at runtime)": [
+              "error[invalid-argument-type]"
+            ]
+          },
+          "other": []
+        },
+        "pyrefly-basic": {
+          "markers": {
+            "combine the two predicates": [],
+            "`valid_batch`": "(Iterable[int] | Sized) -> bool",
+            "call with a list (valid at runtime)": [],
+            "call with an iterator (TypeError at runtime)": []
+          },
+          "other": []
+        },
+        "zuban-mypy": {
+          "markers": {
+            "combine the two predicates": [
+              "error[arg-type]"
+            ],
+            "`valid_batch`": "def (Any) -> bool",
+            "call with a list (valid at runtime)": [],
+            "call with an iterator (TypeError at runtime)": []
+          },
+          "other": []
+        },
+        "basedpyright": {
+          "markers": {
+            "combine the two predicates": [
+              "error[reportArgumentType]"
+            ],
+            "`valid_batch`": "(Sized) -> bool",
+            "call with a list (valid at runtime)": [
+              "warning[reportUnusedCallResult]"
+            ],
+            "call with an iterator (TypeError at runtime)": [
+              "error[reportArgumentType]",
+              "warning[reportUnusedCallResult]"
+            ]
+          },
+          "other": []
+        }
+      }
+    }
+  },
+  "samples": {
+    "e1_error_message": {
+      "ty": "error[invalid-argument-type]: Argument to function `add` is incorrect\n  --> cases/e1_error_message.py:11:17\n   |\n11 | result = add(1, \"hello\")  # probe: `add(1, \"hello\")`\n   |                 ^^^^^^^ Expected `int`, found `Literal[\"hello\"]`\ninfo: Function defined here\n --> cases/e1_error_message.py:7:5\n  |\n7 | def add(a: int, b: int) -> int:\n  |     ^^^         ------ Parameter declared here\n\nFound 1 diagnostic\n",
+      "pyrefly": "ERROR Argument `Literal['hello']` is not assignable to parameter `b` with type `int` in function `add` [bad-argument-type]\n  --> cases/e1_error_message.py:11:17\n   |\n11 | result = add(1, \"hello\")  # probe: `add(1, \"hello\")`\n   |                 ^^^^^^^\n",
+      "mypy": "cases/e1_error_message.py:11: error: Argument 2 to \"add\" has incompatible type \"str\"; expected \"int\"  [arg-type]\nFound 1 error in 1 file (checked 1 source file)\n",
+      "pyright": "cases/e1_error_message.py\n  cases/e1_error_message.py:11:17 - error: Argument of type \"Literal['hello']\" cannot be assigned to parameter \"b\" of type \"int\" in function \"add\"\n    \"Literal['hello']\" is not assignable to \"int\" (reportArgumentType)\n1 error, 0 warnings, 0 informations\n",
+      "zuban": "cases/e1_error_message.py:11: error: Argument 2 to \"add\" has incompatible type \"str\"; expected \"int\"  [arg-type]\nFound 1 error in 1 file (checked 1 source file)\n"
+    }
+  }
+}

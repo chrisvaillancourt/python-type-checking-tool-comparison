@@ -1,0 +1,16 @@
+# Opens pull requests when a pinned checker (or any other dependency) has a new
+# release. CI on that pull request runs the snapshot test, which fails and prints
+# the diff if the new version reports anything differently.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      type-checkers:
+        patterns: [basedpyright, mypy, pyrefly, pyright, ty, zuban]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

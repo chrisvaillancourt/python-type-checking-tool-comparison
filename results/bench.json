@@ -1,0 +1,459 @@
+{
+  "schema": 1,
+  "date": "2026-12-14 19:38 UTC",
+  "command": "uv run scripts/bench.py --skip-setup",
+  "runs": 5,
+  "warmup_runs": 1,
+  "timeout_seconds": 600.0,
+  "python_version": "3.15",
+  "venv_python": "3.15.3",
+  "machine": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "arch": "arm64",
+    "cpu_count_logical": 16,
+    "chip": "Apple M3 Max",
+    "cores_physical": 16,
+    "cores_performance": 12,
+    "cores_efficiency": 4,
+    "memory_gib": 64,
+    "os": "macOS 27.2.1 (26B131)",
+    "power_source": "AC Power"
+  },
+  "checkers": {
+    "ty": "ty 1.4.0 (d4c667b08 2026-12-10)",
+    "pyrefly": "pyrefly 1.5.3",
+    "mypy": "mypy 2.4.1 (compiled: yes)",
+    "pyright": "pyright 1.1.414",
+    "zuban": "zuban 0.11.2"
+  },
+  "version_command_seconds": {
+    "ty": 0.0054,
+    "pyrefly": 0.0051,
+    "mypy": 0.0783,
+    "pyright": 0.1277,
+    "zuban": 0.0042
+  },
+  "config_rule": "Project checker configs are ignored. Every run uses an explicit config file for the checker (ty.toml, pyrefly.toml, mypy.ini, pyrightconfig.json) written to a fresh temporary directory that is also the working directory. The file is empty except for paths: Pyrefly's lists the files to check, and Pyright's adds the import root to extraPaths. So each checker runs with its own defaults plus the benchmark's flags: the project's venv as the Python environment, Python 3.15, the project's import root as an extra search path (mypy finds it on its own), and Pyrefly's `default` preset (its no-config fallback, `basic`, skips unannotated function bodies). A project's own settings (for example black's [tool.mypy] strict options) would make the checkers do different amounts of work, and most projects configure only one checker.",
+  "commands": {
+    "ty": "ty check -v --config-file <tmp>/ty.toml --python .bench/<name>-venv --python-version 3.15 --extra-search-path .bench/<name>/<root> --no-respect-ignore-files --output-format concise .bench/<name>/<src>",
+    "pyrefly": "pyrefly check -v -c <tmp>/pyrefly.toml --disable-project-excludes-heuristics --use-ignore-files=false --preset default --python-interpreter-path .bench/<name>-venv/bin/python --python-version 3.15 --search-path .bench/<name>/<root> --output-format min-text",
+    "mypy": "mypy --no-incremental --cache-dir /dev/null --config-file <tmp>/mypy.ini --python-executable .bench/<name>-venv/bin/python --python-version 3.15 .bench/<name>/<src>",
+    "pyright": "pyright --outputjson -p <tmp>/pyrightconfig.json --pythonpath .bench/<name>-venv/bin/python --pythonversion 3.15 .bench/<name>/<src>",
+    "zuban": "zuban check --config-file <tmp>/mypy.ini --python-executable .bench/<name>-venv/bin/python --python-version 3.15 --extra-search-path .bench/<name>/<root> .bench/<name>/<src>"
+  },
+  "projects": {
+    "black": {
+      "size": "small",
+      "repo": "https://github.com/psf/black",
+      "ref": "26.12.0",
+      "sha": "d90b523343f036139c25bec90a5f3cc13945b33f",
+      "source_dir": "src",
+      "import_root": "src",
+      "files": 43,
+      "requirements": [
+        "aiohappyeyeballs==2.7.1",
+        "aiohttp==3.14.5",
+        "aiosignal==1.4.0",
+        "attrs==26.1.0",
+        "click==8.5.1",
+        "frozenlist==1.8.0",
+        "idna==3.22",
+        "multidict==7.2.1",
+        "mypy-extensions==1.2.0",
+        "packaging==26.4",
+        "pathspec==1.1.1",
+        "platformdirs==4.15.0",
+        "propcache==0.5.4",
+        "pytokens==0.4.1",
+        "yarl==1.25.1"
+      ],
+      "note": "src/ (black, blackd, blib2to3); extensively annotated, mypy-strict upstream"
+    },
+    "rich": {
+      "size": "medium",
+      "repo": "https://github.com/Textualize/rich",
+      "ref": "v15.0.0",
+      "sha": "6ac483cbea39cab124dfd3483bba70ffafb71050",
+      "source_dir": "rich",
+      "import_root": ".",
+      "files": 100,
+      "requirements": [
+        "markdown-it-py==4.3.0",
+        "mdurl==0.1.2",
+        "pygments==2.21.0"
+      ],
+      "note": "rich/ package; extensively annotated, mypy-strict upstream"
+    },
+    "django": {
+      "size": "large",
+      "repo": "https://github.com/django/django",
+      "ref": "6.1.4",
+      "sha": "839abf0081a919cce3b73c11830df1a3482f2443",
+      "source_dir": "django",
+      "import_root": ".",
+      "files": 909,
+      "requirements": [
+        "asgiref==3.13.0",
+        "sqlparse==0.6.1"
+      ],
+      "note": "django/ package; mostly unannotated"
+    }
+  },
+  "results": {
+    "ty": {
+      "black": {
+        "exit_code": 1,
+        "files_checked": 43,
+        "diagnostics": 13,
+        "errors": 6,
+        "warnings": 7,
+        "warmup_seconds": 0.0643,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 0.0489,
+          "median": 0.0506,
+          "max": 0.0541,
+          "all": [
+            0.0506,
+            0.0541,
+            0.0489,
+            0.0506,
+            0.0502
+          ]
+        },
+        "max_rss_mib": 125.0
+      },
+      "rich": {
+        "exit_code": 1,
+        "files_checked": 100,
+        "diagnostics": 45,
+        "errors": 43,
+        "warnings": 2,
+        "warmup_seconds": 0.0424,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 0.0393,
+          "median": 0.04,
+          "max": 0.0403,
+          "all": [
+            0.04,
+            0.0393,
+            0.0403,
+            0.0402,
+            0.0398
+          ]
+        },
+        "max_rss_mib": 112.2
+      },
+      "django": {
+        "exit_code": 1,
+        "files_checked": 909,
+        "diagnostics": 1898,
+        "errors": 1883,
+        "warnings": 15,
+        "warmup_seconds": 0.196,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 0.1942,
+          "median": 0.198,
+          "max": 0.2075,
+          "all": [
+            0.198,
+            0.2075,
+            0.2032,
+            0.1979,
+            0.1942
+          ]
+        },
+        "max_rss_mib": 303.2
+      }
+    },
+    "pyrefly": {
+      "black": {
+        "exit_code": 1,
+        "files_checked": 43,
+        "diagnostics": 22,
+        "errors": 11,
+        "warnings": 11,
+        "warmup_seconds": 0.132,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 0.0948,
+          "median": 0.0979,
+          "max": 0.1024,
+          "all": [
+            0.0948,
+            0.1024,
+            0.0951,
+            0.0985,
+            0.0979
+          ]
+        },
+        "max_rss_mib": 161.8
+      },
+      "rich": {
+        "exit_code": 1,
+        "files_checked": 100,
+        "diagnostics": 37,
+        "errors": 23,
+        "warnings": 14,
+        "warmup_seconds": 0.0753,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 0.0729,
+          "median": 0.0803,
+          "max": 0.0895,
+          "all": [
+            0.0895,
+            0.0803,
+            0.0729,
+            0.0771,
+            0.0857
+          ]
+        },
+        "max_rss_mib": 123.7
+      },
+      "django": {
+        "exit_code": 1,
+        "files_checked": 909,
+        "diagnostics": 3167,
+        "errors": 3154,
+        "warnings": 13,
+        "warmup_seconds": 0.2016,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 0.2018,
+          "median": 0.2058,
+          "max": 0.21,
+          "all": [
+            0.2018,
+            0.2045,
+            0.2058,
+            0.2097,
+            0.21
+          ]
+        },
+        "max_rss_mib": 232.0
+      }
+    },
+    "mypy": {
+      "black": {
+        "exit_code": 1,
+        "files_checked": 43,
+        "diagnostics": 5,
+        "errors": 5,
+        "warnings": 0,
+        "warmup_seconds": 0.9956,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 0.9676,
+          "median": 0.9728,
+          "max": 1.0041,
+          "all": [
+            0.9728,
+            1.0041,
+            0.9676,
+            0.9727,
+            0.9919
+          ]
+        },
+        "max_rss_mib": 186.2
+      },
+      "rich": {
+        "exit_code": 1,
+        "files_checked": 100,
+        "diagnostics": 16,
+        "errors": 16,
+        "warnings": 0,
+        "warmup_seconds": 0.6998,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 0.691,
+          "median": 0.6973,
+          "max": 0.7263,
+          "all": [
+            0.6973,
+            0.7263,
+            0.6975,
+            0.6949,
+            0.691
+          ]
+        },
+        "max_rss_mib": 136.8
+      },
+      "django": {
+        "exit_code": 1,
+        "files_checked": 909,
+        "diagnostics": 963,
+        "errors": 963,
+        "warnings": 0,
+        "warmup_seconds": 1.8552,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 1.6867,
+          "median": 1.7094,
+          "max": 1.8705,
+          "all": [
+            1.7653,
+            1.8705,
+            1.6867,
+            1.7094,
+            1.705
+          ]
+        },
+        "max_rss_mib": 298.3
+      }
+    },
+    "pyright": {
+      "black": {
+        "exit_code": 1,
+        "files_checked": 43,
+        "diagnostics": 22,
+        "errors": 16,
+        "warnings": 6,
+        "warmup_seconds": 1.8487,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 1.8159,
+          "median": 1.8631,
+          "max": 1.8943,
+          "all": [
+            1.8525,
+            1.8631,
+            1.8859,
+            1.8159,
+            1.8943
+          ]
+        },
+        "max_rss_mib": 497.6
+      },
+      "rich": {
+        "exit_code": 1,
+        "files_checked": 100,
+        "diagnostics": 55,
+        "errors": 48,
+        "warnings": 7,
+        "warmup_seconds": 2.6693,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 2.5453,
+          "median": 2.6198,
+          "max": 3.1441,
+          "all": [
+            3.1441,
+            2.6198,
+            2.5903,
+            2.6265,
+            2.5453
+          ]
+        },
+        "max_rss_mib": 538.5
+      },
+      "django": {
+        "exit_code": 1,
+        "files_checked": 909,
+        "diagnostics": 3702,
+        "errors": 3660,
+        "warnings": 42,
+        "warmup_seconds": 7.4852,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 7.4654,
+          "median": 7.7123,
+          "max": 7.8384,
+          "all": [
+            7.5503,
+            7.7123,
+            7.4654,
+            7.7835,
+            7.8384
+          ]
+        },
+        "max_rss_mib": 1244.5
+      }
+    },
+    "zuban": {
+      "black": {
+        "exit_code": 1,
+        "files_checked": 43,
+        "diagnostics": 8,
+        "errors": 8,
+        "warnings": 0,
+        "warmup_seconds": 0.1728,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 0.1417,
+          "median": 0.1478,
+          "max": 0.1606,
+          "all": [
+            0.1417,
+            0.1486,
+            0.1447,
+            0.1606,
+            0.1478
+          ]
+        },
+        "max_rss_mib": 82.7
+      },
+      "rich": {
+        "exit_code": 1,
+        "files_checked": 100,
+        "diagnostics": 37,
+        "errors": 37,
+        "warnings": 0,
+        "warmup_seconds": 0.9686,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 0.9606,
+          "median": 0.9629,
+          "max": 0.9827,
+          "all": [
+            0.9725,
+            0.9629,
+            0.9827,
+            0.9606,
+            0.9614
+          ]
+        },
+        "max_rss_mib": 82.2
+      },
+      "django": {
+        "exit_code": 1,
+        "files_checked": 909,
+        "diagnostics": 2805,
+        "errors": 2805,
+        "warnings": 0,
+        "warmup_seconds": 0.6133,
+        "status": "ok",
+        "runs": 5,
+        "seconds": {
+          "min": 0.6013,
+          "median": 0.6027,
+          "max": 0.6157,
+          "all": [
+            0.6022,
+            0.6157,
+            0.6111,
+            0.6027,
+            0.6013
+          ]
+        },
+        "max_rss_mib": 182.4
+      }
+    }
+  }
+}

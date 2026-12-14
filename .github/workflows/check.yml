@@ -1,0 +1,31 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # setup-uv publishes no floating major tag, so pin the full version.
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Tests (unit tests, results match the snapshot, docs up to date)
+        run: uv run pytest
+      - name: Type-check the project's own code with every checker
+        run: |
+          uv run ty check
+          uv run pyrefly check
+          uv run mypy --strict src tests scripts
+          uv run pyright src tests scripts
+          uv run zuban check src tests scripts
