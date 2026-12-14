@@ -28,11 +28,11 @@ Seconds, with the multiple of the fastest checker on that project in parentheses
 
 ## Detail per project
 
-Diagnostics are errors plus warnings as each checker reports them, with its default rules; exit code 1 means the checker reported errors, not that it failed.
+Diagnostics are errors plus warnings as each checker reports them, with its default rules; exit code 1 means the checker reported errors (for ty, errors or warnings), not that it failed.
 
 ### black
 
-[psf/black](https://github.com/psf/black) 26.12.0 (`d90b523343f0`), checking `src/` (43 .py/.pyi files). src/ (black, blackd, blib2to3); fully annotated, mypy-strict upstream.
+[psf/black](https://github.com/psf/black) 26.12.0 (`d90b523343f0`), checking `src/` (43 .py/.pyi files). src/ (black, blackd, blib2to3); extensively annotated, mypy-strict upstream.
 
 | Checker | Min s | Median s | Max s | Max RSS MiB | Exit | Files checked | Diagnostics |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -44,7 +44,7 @@ Diagnostics are errors plus warnings as each checker reports them, with its defa
 
 ### rich
 
-[Textualize/rich](https://github.com/Textualize/rich) v15.0.0 (`6ac483cbea39`), checking `rich/` (100 .py/.pyi files). rich/ package; fully annotated, mypy-strict upstream.
+[Textualize/rich](https://github.com/Textualize/rich) v15.0.0 (`6ac483cbea39`), checking `rich/` (100 .py/.pyi files). rich/ package; extensively annotated, mypy-strict upstream.
 
 | Checker | Min s | Median s | Max s | Max RSS MiB | Exit | Files checked | Diagnostics |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -79,7 +79,7 @@ Diagnostics are errors plus warnings as each checker reports them, with its defa
 
 ## How each checker is run
 
-Project checker configs are ignored. Every run uses an explicit, empty config file for the checker (ty.toml, pyrefly.toml, mypy.ini, pyrightconfig.json) written to a fresh temporary directory that is also the working directory, so each checker runs with its own defaults plus the benchmark's flags: the project's venv as the Python environment, Python 3.15, the project's import root as an extra search path, and Pyrefly's `default` preset (its no-config fallback, `basic`, skips unannotated function bodies). A project's own settings (for example black's [tool.mypy] strict options) would make the checkers do different amounts of work, and most projects configure only one checker.
+Project checker configs are ignored. Every run uses an explicit config file for the checker (ty.toml, pyrefly.toml, mypy.ini, pyrightconfig.json) written to a fresh temporary directory that is also the working directory. The file is empty except for paths: Pyrefly's lists the files to check, and Pyright's adds the import root to extraPaths. So each checker runs with its own defaults plus the benchmark's flags: the project's venv as the Python environment, Python 3.15, the project's import root as an extra search path (mypy finds it on its own), and Pyrefly's `default` preset (its no-config fallback, `basic`, skips unannotated function bodies). A project's own settings (for example black's [tool.mypy] strict options) would make the checkers do different amounts of work, and most projects configure only one checker.
 
 Commands, with `<src>` the checked directory, `<root>` the import root, `<venv>` the project venv and `<tmp>` a fresh temporary directory (the working directory):
 
@@ -98,5 +98,5 @@ Commands, with `<src>` the checked directory, `<root>` the import root, `<venv>`
 - Pyright runs through the PyPI wrapper (`pyright` from pip), so its time includes the wrapper's Python and Node.js startup, as it would for a user who installs it that way (see the `--version` startup times above). ty and Pyrefly run with `-v` because only their verbose logs report how many files they checked.
 - Zuban runs `zuban check` in its default mode, not its mypy-compatible mode (`zuban mypy`).
 - Diagnostic counts differ because the checkers check different things: different default rules, inference of unannotated code, and handling of missing third-party stubs. A higher count is not more bugs found. Files checked can differ too (for example how a `.py` and `.pyi` pair is counted).
-- Each project is checked with its runtime dependencies only; optional dependencies (django's database drivers, rich's ipywidgets) are missing, so imports of them are unresolved for every checker.
+- Each project is checked with its runtime dependencies, plus aiohttp for black so that blackd resolves; other optional dependencies (django's database drivers, rich's ipywidgets) are not installed. A checker can still type their imports from stubs it bundles (Pyrefly and Pyright do for some), so missing packages don't affect every checker the same way.
 - Projects' own checker configs are ignored (see above), so the results don't reflect how each project configures its checker.

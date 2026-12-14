@@ -33,7 +33,7 @@
     "pyright": 0.1267,
     "zuban": 0.0042
   },
-  "config_rule": "Project checker configs are ignored. Every run uses an explicit, empty config file for the checker (ty.toml, pyrefly.toml, mypy.ini, pyrightconfig.json) written to a fresh temporary directory that is also the working directory, so each checker runs with its own defaults plus the benchmark's flags: the project's venv as the Python environment, Python 3.15, the project's import root as an extra search path, and Pyrefly's `default` preset (its no-config fallback, `basic`, skips unannotated function bodies). A project's own settings (for example black's [tool.mypy] strict options) would make the checkers do different amounts of work, and most projects configure only one checker.",
+  "config_rule": "Project checker configs are ignored. Every run uses an explicit config file for the checker (ty.toml, pyrefly.toml, mypy.ini, pyrightconfig.json) written to a fresh temporary directory that is also the working directory. The file is empty except for paths: Pyrefly's lists the files to check, and Pyright's adds the import root to extraPaths. So each checker runs with its own defaults plus the benchmark's flags: the project's venv as the Python environment, Python 3.15, the project's import root as an extra search path (mypy finds it on its own), and Pyrefly's `default` preset (its no-config fallback, `basic`, skips unannotated function bodies). A project's own settings (for example black's [tool.mypy] strict options) would make the checkers do different amounts of work, and most projects configure only one checker.",
   "commands": {
     "ty": "ty check -v --config-file <tmp>/ty.toml --python .bench/<name>-venv --python-version 3.15 --extra-search-path .bench/<name>/<root> --no-respect-ignore-files --output-format concise .bench/<name>/<src>",
     "pyrefly": "pyrefly check -v -c <tmp>/pyrefly.toml --disable-project-excludes-heuristics --use-ignore-files=false --preset default --python-interpreter-path .bench/<name>-venv/bin/python --python-version 3.15 --search-path .bench/<name>/<root> --output-format min-text",
@@ -67,7 +67,7 @@
         "pytokens==0.4.1",
         "yarl==1.25.1"
       ],
-      "note": "src/ (black, blackd, blib2to3); fully annotated, mypy-strict upstream"
+      "note": "src/ (black, blackd, blib2to3); extensively annotated, mypy-strict upstream"
     },
     "rich": {
       "size": "medium",
@@ -82,7 +82,7 @@
         "mdurl==0.1.2",
         "pygments==2.21.0"
       ],
-      "note": "rich/ package; fully annotated, mypy-strict upstream"
+      "note": "rich/ package; extensively annotated, mypy-strict upstream"
     },
     "django": {
       "size": "large",

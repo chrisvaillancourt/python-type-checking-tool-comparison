@@ -61,3 +61,9 @@ def test_case_result_sorts_other_diagnostics_within_a_line() -> None:
         Diagnostic("cases/c1.py", 1, "error", "a-rule", "y", None),
     ]
     assert case_result(CASE, diagnostics)["other"] == ["1: error[a-rule]", "1: warning[b-rule]"]
+
+
+def test_diff_snapshots_ignores_the_recorded_date() -> None:
+    old: dict[str, Any] = {"recorded": "2026-12-14", "cases": {}}
+    new: dict[str, Any] = {"recorded": "2027-01-02", "cases": {}}
+    assert diff_snapshots(old, new) == ""

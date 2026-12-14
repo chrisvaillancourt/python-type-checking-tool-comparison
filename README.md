@@ -8,7 +8,7 @@ Astral's ty and Meta's Pyrefly, with mypy, Pyright and Zuban alongside. Each che
 - [December 2026 audit](docs/2026-12-14-update-audit.md): what changed since the January 2026 version.
 
 <!-- typecompare:versions -->
-Checked on Python 3.15.
+Results recorded 2026-12-14 on Python 3.15.
 
 | Column | Version | Settings |
 |---|---|---|

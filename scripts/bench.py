@@ -16,7 +16,8 @@ Results go to `results/bench.json`; `docs/benchmarks.md` is rendered from it.
 
 Method, per project and checker: one untimed warm-up run (fills the OS file
 cache and doubles as the sanity check), then N timed runs. Each run starts in a
-fresh temporary directory holding an explicit, empty checker config, so no
+fresh temporary directory holding an explicit checker config that sets only
+the paths to check or search (see CONFIG_RULE), so no
 persistent cache survives between runs and no project's own checker config is
 read (see CONFIG_RULE). A run that crashes, times out, or reports zero files
 checked is recorded as a failure and not timed.
@@ -53,12 +54,14 @@ PYTHON_VERSION = "3.15"
 DEFAULT_TIMEOUT = 600.0
 
 CONFIG_RULE = (
-    "Project checker configs are ignored. Every run uses an explicit, empty "
-    "config file for the checker (ty.toml, pyrefly.toml, mypy.ini, "
-    "pyrightconfig.json) written to a fresh temporary directory that is also "
-    "the working directory, so each checker runs with its own defaults plus "
-    "the benchmark's flags: the project's venv as the Python environment, "
-    "Python 3.15, the project's import root as an extra search path, and "
+    "Project checker configs are ignored. Every run uses an explicit config "
+    "file for the checker (ty.toml, pyrefly.toml, mypy.ini, pyrightconfig.json) "
+    "written to a fresh temporary directory that is also the working directory. "
+    "The file is empty except for paths: Pyrefly's lists the files to check, and "
+    "Pyright's adds the import root to extraPaths. So each checker runs with its "
+    "own defaults plus the benchmark's flags: the project's venv as the Python "
+    "environment, Python 3.15, the project's import root as an extra search path "
+    "(mypy finds it on its own), and "
     "Pyrefly's `default` preset (its no-config fallback, `basic`, skips "
     "unannotated function bodies). A project's own settings (for example "
     "black's [tool.mypy] strict options) would make the checkers do different "
@@ -132,7 +135,7 @@ PROJECTS: dict[str, Project] = {
                 "pytokens==0.4.1",
                 "yarl==1.25.1",
             ),
-            note="src/ (black, blackd, blib2to3); fully annotated, mypy-strict upstream",
+            note="src/ (black, blackd, blib2to3); extensively annotated, mypy-strict upstream",
         ),
         Project(
             name="rich",
@@ -148,7 +151,7 @@ PROJECTS: dict[str, Project] = {
                 "mdurl==0.1.2",
                 "pygments==2.21.0",
             ),
-            note="rich/ package; fully annotated, mypy-strict upstream",
+            note="rich/ package; extensively annotated, mypy-strict upstream",
         ),
         Project(
             name="django",
@@ -731,7 +734,8 @@ def render_markdown(data: dict[str, Any]) -> str:
     w("")
     w(
         "Diagnostics are errors plus warnings as each checker reports them, with its "
-        "default rules; exit code 1 means the checker reported errors, not that it failed."
+        "default rules; exit code 1 means the checker reported errors (for ty, errors or "
+        "warnings), not that it failed."
     )
     for p, pinfo in projects.items():
         w("")
@@ -800,7 +804,7 @@ def render_markdown(data: dict[str, Any]) -> str:
     w("- Pyright runs through the PyPI wrapper (`pyright` from pip), so its time includes the wrapper's Python and Node.js startup, as it would for a user who installs it that way (see the `--version` startup times above). ty and Pyrefly run with `-v` because only their verbose logs report how many files they checked.")
     w("- Zuban runs `zuban check` in its default mode, not its mypy-compatible mode (`zuban mypy`).")
     w("- Diagnostic counts differ because the checkers check different things: different default rules, inference of unannotated code, and handling of missing third-party stubs. A higher count is not more bugs found. Files checked can differ too (for example how a `.py` and `.pyi` pair is counted).")
-    w("- Each project is checked with its runtime dependencies only; optional dependencies (django's database drivers, rich's ipywidgets) are missing, so imports of them are unresolved for every checker.")
+    w("- Each project is checked with its runtime dependencies, plus aiohttp for black so that blackd resolves; other optional dependencies (django's database drivers, rich's ipywidgets) are not installed. A checker can still type their imports from stubs it bundles (Pyrefly and Pyright do for some), so missing packages don't affect every checker the same way.")
     w("- Projects' own checker configs are ignored (see above), so the results don't reflect how each project configures its checker.")
     w("")
     return "\n".join(lines)

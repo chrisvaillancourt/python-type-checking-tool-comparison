@@ -15,6 +15,7 @@ import argparse
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -53,6 +54,7 @@ def collect(root: Path, cases: list[Case], selection: str = "all", samples: bool
     with ThreadPoolExecutor(max_workers=4) as pool:
         runs: list[CheckerRun] = list(pool.map(lambda checker: run_checker(checker, files, root), checkers))
     snapshot: dict[str, Any] = {
+        "recorded": date.today().isoformat(),
         "python_version": python_version(),
         "checkers": {
             run.checker.id: {

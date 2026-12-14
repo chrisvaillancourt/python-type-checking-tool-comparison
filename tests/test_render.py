@@ -96,3 +96,9 @@ def test_render_rejects_unknown_blocks_and_cases() -> None:
 def test_render_rejects_an_unclosed_block() -> None:
     with pytest.raises(ValueError, match="not closed"):
         render_blocks("<!-- typecompare:versions -->\nno end\n", SNAPSHOT, {"c1": CASE})
+
+
+def test_versions_block_shows_the_recorded_date() -> None:
+    snapshot = {**SNAPSHOT, "recorded": "2026-12-14"}
+    rendered = render_blocks("<!-- typecompare:versions -->\n<!-- /typecompare -->\n", snapshot, {"c1": CASE})
+    assert "Results recorded 2026-12-14 on Python 3.15." in rendered

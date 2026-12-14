@@ -94,8 +94,11 @@ def _other(snapshot: dict[str, Any], case: Case) -> str:
 
 
 def _versions(snapshot: dict[str, Any]) -> str:
+    recorded = snapshot.get("recorded")
     lines = [
-        f"Checked on Python {snapshot['python_version']}.",
+        f"Results recorded {recorded} on Python {snapshot['python_version']}."
+        if recorded
+        else f"Checked on Python {snapshot['python_version']}.",
         "",
         "| Column | Version | Settings |",
         "|---|---|---|",

@@ -3,7 +3,7 @@
 A comparison of Astral's **ty** and Meta's **Pyrefly**, with **mypy**, **Pyright** and **Zuban** alongside, as of December 2026. Every table of checker behavior below is generated: `typecompare` runs each checker on the files in [`cases/`](../cases/) and writes what it reports into [`results/snapshot.json`](../results/snapshot.json), and `typecompare render` copies those results here. The prose is written by hand. [`results.md`](results.md) has every case against every checker and configuration.
 
 <!-- typecompare:versions -->
-Checked on Python 3.15.
+Results recorded 2026-12-14 on Python 3.15.
 
 | Column | Version | Settings |
 |---|---|---|
@@ -25,9 +25,9 @@ Checked on Python 3.15.
 - **They still differ on**:
   - How a list's element type is inferred from later use (case 2).
   - Whether an unannotated return type is inferred through `Any` (case 3).
-  - Negation types and `hasattr` narrowing (case 5), where only ty narrows.
+  - Negation types, and ruling out a `@final` class after `hasattr` (case 5), which only ty does.
   - `getattr` narrowing (case 6), where only Pyrefly narrows.
-  - A soundness case that only ty catches (case 7).
+  - A soundness case that only ty gets fully right (case 7).
   - Adding annotations: `pyrefly infer` writes them; ty has no equivalent.
 - **Configuration changes the answer.** Pyrefly with no configuration falls back to a `basic` preset that silences most errors. One ty setting erases the case 3 difference. Zuban has a mypy-compatible mode that behaves differently from its default.
 - **Conformance and speed.** On the typing spec's conformance suite, Pyrefly passes the most test files, then Zuban, then ty and Pyright, with mypy well behind. On speed, Astral's own benchmarks put ty ahead of Pyrefly on most projects. Pyrefly reports being faster on some large ones, such as PyTorch. Both are well ahead of mypy and Pyright.
@@ -39,7 +39,7 @@ Checked on Python 3.15.
 | ty | Astral, which announced on 2026-03-19 that it is joining OpenAI | Rust | Stable since 1.0 (2026-12-01). Minor releases may add new errors, per its versioning policy. | MIT |
 | Pyrefly | Meta; repository now at `github.com/pyrefly-org/pyrefly` | Rust | Stable since 1.0 (2026-05-12); minor releases about monthly. Google's Python type checker since October 2026. | MIT |
 | mypy | python/mypy | Python (compiled with mypyc) | 2.x since 2026-05-06; the Ruff-based native parser is the default since 2.4, and parallel checking (`-n`) is no longer experimental. | MIT |
-| Pyright | Microsoft | TypeScript | Maintained "with fewer people" ([pyright#11250](https://github.com/microsoft/pyright/discussions/11250)); last release 1.1.414 on 2026-09-10. | MIT |
+| Pyright | Microsoft | TypeScript | Maintained "with fewer people" ([pyright#11250](https://github.com/microsoft/pyright/discussions/11250)); last release 1.1.414 on 2026-09-09. | MIT |
 | Zuban | David Halter (author of Jedi) | Rust | 0.x; `zuban check` (default) and `zuban mypy` (mypy-compatible) modes. | AGPL-3.0, or a commercial license |
 
 Also relevant:
@@ -60,7 +60,7 @@ Each file in `cases/` is a small program with a docstring and marked lines:
 
 ## Philosophy: a spectrum, not a split
 
-The January version of this doc framed the two tools as opposites. Pyrefly infers aggressively, as mypy and Pyright do, and reports errors based on what it infers. ty follows the *gradual guarantee*: removing an annotation from a correct program should never add an error, so unannotated code gets the `Unknown` type, which behaves like `Any`.
+The January version of this doc framed the two tools as opposites. Pyrefly infers aggressively, as Pyright does, and reports errors based on what it infers (mypy, by default, skips the bodies of completely unannotated functions). ty starts from the *gradual guarantee*: removing an annotation from a correct program should never add an error, so unannotated code gets the `Unknown` type, which behaves like `Any`. ty treats it as a design principle rather than a promise, and departs from it where following it strictly would require too many annotations.
 
 Both positions are still visible: cases 2 and 3 show them. But both tools moved this year.
 
@@ -107,7 +107,7 @@ settings.retries = "3"  # probe: assign a str to `retries`
 | assign a str to `retries` | **error** `invalid-assignment` | **error** `bad-assignment` | **error** `assignment` | **error** `reportAttributeAccessIssue` | **error** `assignment` |
 <!-- /typecompare -->
 
-ty, Pyrefly and Zuban keep an attribute initialized to `None` open, so assigning `30` later is not an error. mypy and Pyright fix its type as `None`. For `retries = 3`, every checker infers `int` and reports the string. The January version said Pyrefly reports the `timeout` assignment. It didn't, even then (Pyrefly 0.51.0 gave `Unknown | None`).
+ty, Pyrefly and Zuban keep an attribute initialized to `None` open, so assigning `30` later is not an error. mypy and Pyright fix its type as `None`. For `retries = 3`, every checker infers `int` and reports the string. The January version said Pyrefly reports the `timeout` assignment. That was true of Pyrefly 0.42.0, the version it named, but by the end of January (0.50.1) Pyrefly gave `Unknown | None` and allowed it.
 
 To make ty or Pyrefly report the reassignment, annotate the attribute: `timeout: None = None`.
 
@@ -220,7 +220,7 @@ doubled = item * 2  # probe: `item * 2`
 
 ty, Pyrefly and Zuban infer `int | str | None` and report the possible `None * 2`. mypy joins the element types to `object` and reports that instead. Pyright leaves the type unknown and reports nothing (basedpyright reports it). The January version said ty allows this; ty 0.0.14 already reported it.
 
-### 5. Intersection and negation types: ty only
+### 5. Intersection and negation types: negation is ty only
 
 <!-- typecompare:code case=d5_intersection_negation -->
 ```python
@@ -492,7 +492,7 @@ show(bytes)  # probe: pass `bytes` as `TypeForm[int | str]` (invalid)
 | pass `bytes` as `TypeForm[int \| str]` (invalid) | **error** `invalid-argument-type` | **error** `bad-argument-type` | **error** `arg-type` | **error** `reportArgumentType` | **error** `arg-type` |
 <!-- /typecompare -->
 
-PEP 661 sentinels, PEP 728 `extra_items` and PEP 747 `TypeForm` are in Python 3.15. Every checker handles sentinels and `TypeForm`. mypy 2.4 doesn't support `extra_items`, so it rejects the class definition and the valid extra item.
+PEP 661 sentinels, PEP 728 `extra_items` and PEP 747 `TypeForm` are in Python 3.15. Every checker handles these sentinel and `TypeForm` examples, though the conformance suite marks Pyright partial on sentinels and mypy partial on `TypeForm`. mypy 2.4 doesn't support `extra_items`, so it rejects the class definition and the valid extra item.
 
 ### 10. Pydantic
 
@@ -595,7 +595,7 @@ ty adds a second code frame pointing at the parameter's declaration. Pyrefly pri
 
 ### Pyrefly presets
 
-Pyrefly 1.0 added presets: `off`, `basic`, `legacy`, `default` and `strict`. 1.1 added `all` and the `--preset` flag. With no `pyrefly.toml` or `[tool.pyrefly]` table, Pyrefly migrates a nearby mypy or Pyright configuration. If it finds none, it falls back to `basic`, which reports only a short list of high-confidence errors (syntax, missing imports, unknown names and similar). Most results in this doc disappear under `basic`:
+Pyrefly 1.0 added presets: `off`, `basic`, `legacy`, `default` and `strict`. 1.1 added `all` and the `--preset` flag. With no `pyrefly.toml`, `.pyrefly.toml` or `[tool.pyrefly]` table, Pyrefly migrates a nearby mypy or Pyright configuration. If it finds none, it falls back to `basic`, which reports only a short list of high-confidence errors (syntax, missing imports, unknown names and similar). Most errors in this doc disappear under `basic` (revealed types don't change):
 
 <!-- typecompare:table case=e1_error_message checkers=pyrefly,pyrefly-basic -->
 | Line | Pyrefly | Pyrefly basic preset |
@@ -614,7 +614,7 @@ So any claim about what Pyrefly reports should say which preset it ran under. Th
 
 ### Zuban's two modes
 
-`zuban check` infers like Pyright (unions, checked unannotated bodies, return inference); `zuban mypy` imitates mypy, and it is the mode Zuban switches to when it finds a mypy configuration:
+`zuban check` infers like Pyright (unions, checked unannotated bodies, return inference); `zuban mypy` imitates mypy. Zuban's language server and `zuban check --mode=auto` switch to mypy mode when they find a mypy configuration; plain `zuban check` doesn't:
 
 <!-- typecompare:table case=d3_any_return_inference checkers=zuban,zuban-mypy,mypy -->
 | Line | Zuban | Zuban mypy mode | mypy |
@@ -678,7 +678,7 @@ Things that changed since January:
 
 ## Conformance
 
-The typing spec's [conformance suite](https://github.com/python/typing/tree/main/conformance/results) has 146 test files. Results at commit `80b3583` (2026-12-08 UTC), counting each file's `conformant` field:
+The typing spec's [conformance suite](https://github.com/python/typing/tree/main/conformance/results) has 146 test files. Results at commit `80b3583` (2026-12-08 UTC), counting each file's `conformant` field, or `conformance_automated` where that is absent (the rule the suite's own report uses):
 
 | Checker (version tested there) | Pass | Partial | Unsupported |
 |---|---|---|---|
@@ -703,16 +703,16 @@ The January version reported about 58% for Pyrefly and 15% for ty. The suite tes
 - **Pyrefly** ([speed and memory comparison](https://pyrefly.org/blog/speed-and-memory-comparison/), and its 1.1 and 1.5 release posts) reports similar speeds to ty on most projects, and better on some large ones, such as PyTorch and SymPy.
 - **Pyright's CI benchmark** ([typecheck-benchmark](https://microsoft.github.io/pyright/typecheck-benchmark/)) times 13 packages with every checker. Each checker runs on a separate hosted runner, so the page presents trends, not a ranking.
 
-The January version's numbers came from a 2025 [blog post](https://blog.edward-li.com/tech/comparing-pyrefly-vs-ty/) that tested a ty alpha. They no longer describe either tool.
+The January version's full-check numbers came from a 2025 [blog post](https://blog.edward-li.com/tech/comparing-pyrefly-vs-ty/) that tested a ty alpha, and its incremental numbers from Astral's December 2025 [beta announcement](https://astral.sh/blog/ty). Both predate the 1.x releases.
 
 ## Ecosystem
 
 - **Frameworks.** Neither tool has a plugin system.
   - ty has built-in support for attrs, Django (with `django-stubs` 6.1.3 or later installed) and Pydantic.
   - Pyrefly has built-in support for Pydantic, Django, attrs and DataFrames (pandas, Polars, Narwhals), plus partial SQLAlchemy checks.
-  - mypy needs plugins for Pydantic and Django.
+  - mypy synthesizes Pydantic models' `__init__` without a plugin (case 10); Pydantic's mypy plugin adds stricter options, and Django needs the django-stubs plugin.
 - **Annotating code.** `pyrefly infer` adds inferred annotations to files. ty's `--fix` applies fixes for some rules but doesn't add annotations.
-- **Suppressions.** `ty check --add-ignore` and `pyrefly suppress` insert ignore comments for existing errors. `pyrefly suppress` also removes unused ones.
+- **Suppressions.** `ty check --add-ignore` and `pyrefly suppress` insert ignore comments for existing errors. `pyrefly suppress --remove-unused` removes unused ones.
 - **Output formats:**
   - ty: `full`, `concise`, `gitlab`, `github`, `junit` and `sarif`.
   - Pyrefly: `min-text`, `full-text`, `json`, `github`, `junit-xml`, `sarif` and others.
@@ -726,14 +726,14 @@ The January version's numbers came from a 2025 [blog post](https://blog.edward-l
 
 Choose **ty** if you want:
 
-- The gradual guarantee's defaults: fewer errors in unannotated code, with stricter inference available as settings.
+- Defaults built on the gradual guarantee: fewer errors in unannotated code, with stricter inference available as settings.
 - Intersection and negation types, and the soundness they buy (cases 5 and 7).
-- Speed, especially in the editor (by Astral's benchmarks), and integration with uv and Ruff.
+- Speed, especially in the editor (by Astral's benchmarks), and integration with uv.
 - Diagnostics with extra context.
 
 Choose **Pyrefly** if you want:
 
-- Inference-driven errors in unannotated code by default, closer to mypy and Pyright (cases 2 and 3).
+- Inference-driven errors in unannotated code by default, closer to Pyright (cases 2 and 3).
 - The highest conformance score today, and checking of DataFrame schemas.
 - `pyrefly infer` to add annotations to legacy code.
 - Presets for an incremental rollout, or Pylance integration through TSP.

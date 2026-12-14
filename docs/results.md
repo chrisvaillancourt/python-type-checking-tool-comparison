@@ -7,7 +7,7 @@ printed for `reveal_type`, or (nothing) if it printed none. Other rows show the 
 warnings the checker reported on that line, by error code, or `no error`.
 
 <!-- typecompare:versions -->
-Checked on Python 3.15.
+Results recorded 2026-12-14 on Python 3.15.
 
 | Column | Version | Settings |
 |---|---|---|

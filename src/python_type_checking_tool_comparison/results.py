@@ -56,7 +56,12 @@ def dump_snapshot(snapshot: dict[str, Any]) -> str:
 
 
 def diff_snapshots(old: dict[str, Any], new: dict[str, Any]) -> str:
-    """Return a unified diff of two snapshots, or "" when they are equal."""
+    """Return a unified diff of two snapshots, or "" when they are equal.
+
+    The `recorded` date is ignored: a rerun on another day is not drift.
+    """
+    old = {key: value for key, value in old.items() if key != "recorded"}
+    new = {key: value for key, value in new.items() if key != "recorded"}
     return "".join(
         difflib.unified_diff(
             dump_snapshot(old).splitlines(keepends=True),

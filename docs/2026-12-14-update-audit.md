@@ -1,6 +1,6 @@
 # Update audit, 2026-12-14
 
-> **Status:** the updates this audit recommends were made the same day. The comparison now lives in [`type-checker-comparison.md`](type-checker-comparison.md), its tables are generated from [`results/snapshot.json`](../results/snapshot.json) by `typecompare`, and the demos became `cases/`. This file is kept as the record of what was wrong with the January version; paths below that mention `demos/` or `pyrefly-vs-ty-comparison.md` refer to the old layout.
+> **Status:** most of the updates this audit recommends were made the same day. Two were done differently: the benchmark (`scripts/bench.py`) times runs with `time.perf_counter()` rather than `hyperfine` and measures cold runs only, and the generated tables carry the date the results were recorded rather than a date per table. The comparison now lives in [`type-checker-comparison.md`](type-checker-comparison.md), its tables are generated from [`results/snapshot.json`](../results/snapshot.json) by `typecompare`, and the demos became `cases/`. This file is kept as the record of what was wrong with the January version; paths below that mention `demos/` or `pyrefly-vs-ty-comparison.md` refer to the old layout.
 
 An audit of `docs/pyrefly-vs-ty-comparison.md` and its demos against the type checkers as they stand on 2026-12-14. The comparison was written in January 2026 against ty 0.0.8+ and Pyrefly 0.42+, and the project was set up on 2026-02-03 with ty 0.0.14 and Pyrefly 0.51.0. This file lists what changed, re-runs every snippet in the doc, and recommends updates.
 
@@ -13,9 +13,9 @@ A reference comparison of Astral's ty and Meta's Pyrefly, with mypy and Pyright 
 
 ## Parts of the doc that were wrong when written
 
-Not everything below is drift. Re-running the old pins (ty 0.0.14, Pyrefly 0.51.0, and Pyrefly 0.42.0 in the fact check) shows several claims were already wrong in January: Pyrefly's D1 row, ty's D4 row, D6 case 2, "Pyrefly errors are single-line" (it already printed code frames), "only ty has intersections" (Pyrefly already revealed `A & B`), and `pyrefly autotype` (renamed `pyrefly infer` in 0.28). Re-check the rest of the essay with the same suspicion, not only the parts that look dated.
+Not everything below is drift. Re-running the versions the doc named (ty 0.0.8, Pyrefly 0.42.0) and the old pins (ty 0.0.14, Pyrefly 0.51.0) shows several claims were already wrong in January: ty's D4 row, D6 case 2, "Pyrefly errors are single-line" (it already printed code frames), "only ty has intersections" (Pyrefly already revealed `A & B`), and `pyrefly autotype` (renamed `pyrefly infer` in 0.28). Re-check the rest of the essay with the same suspicion, not only the parts that look dated.
 
-## Headline: what changed in the landscape
+## What changed among the checkers
 
 | Tool | Then (doc) | Now | Notes |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Legend: ✅ claim still holds, ❌ claim is wrong now, ⚠️ holds partly or ne
 
 | Doc section | Doc says | ty 1.4.0 | Pyrefly 1.5.3 | mypy 2.4.1 | Pyright 1.1.414 | Zuban 0.11.2 | Status |
 |---|---|---|---|---|---|---|---|
-| D1 untyped class attr `attr = None`, then `= 1` | Pyrefly `None` + error; ty `Unknown \| None`, allowed | `None \| Unknown`, allowed | `Unknown \| None`, allowed | `None`, error | `None`, error | `Any \| None`, allowed | ❌ Pyrefly row. Wrong already at Pyrefly 0.51.0. |
+| D1 untyped class attr `attr = None`, then `= 1` | Pyrefly `None` + error; ty `Unknown \| None`, allowed | `None \| Unknown`, allowed | `Unknown \| None`, allowed | `None`, error | `None`, error | `Any \| None`, allowed | ❌ Pyrefly row. Right for Pyrefly 0.42.0, the version the doc named; wrong by 0.50.1 (2026-01-29). |
 | D2 `[1, 2, 3]` then `.append("foo")` | ty `list[Unknown]`, allowed; Pyrefly `list[int]`, error | `list[str \| int]`, allowed at the append | `list[int]`, error | `list[int]`, error | `list[int]`, error | `list[int]`, error | ⚠️ Still a divergence, but ty's behavior is new (see below). |
 | D3 return through `Any` | ty `Unknown`, allowed; Pyrefly `str`, error | `Unknown`, allowed | `str`, error | `Any`, allowed | `str`, error | `str`, error | ✅ By default. ty's opt-in `analysis.return-type-inference = "always"` gives `str` + error. |
 | D4 `[1, "b", None].pop(1) * 2` | ty `Unknown`, allowed; Pyright `Unknown`, allowed | `int \| str \| None`, **error** | `int \| str \| None`, error | `object`, error | `Unknown`, allowed | `int \| str \| None`, error | ❌ ty row. ty 0.0.14 already errored. Now only Pyright allows it. |
