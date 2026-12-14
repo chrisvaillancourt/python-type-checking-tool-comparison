@@ -198,11 +198,20 @@ def _run(checker: Checker, arguments: list[str], root: Path) -> subprocess.Compl
     return result
 
 
+def normalize_version(printed: str) -> str:
+    """Keep the tool name and version number from a `--version` line.
+
+    The rest is build detail that differs between platforms: ty's macOS build
+    prints `ty 1.4.0 (d4c667b08 2026-12-10)` and its Linux build `ty 1.4.0`.
+    """
+    return " ".join(printed.split()[:2])
+
+
 def checker_version(checker: Checker, root: Path) -> str:
     lines = _run(checker, [executable(checker.command[0]), "--version"], root).stdout.strip().splitlines()
     if not lines:
         raise CheckerError(f"{checker.id} --version printed nothing")
-    return lines[0]
+    return normalize_version(lines[0])
 
 
 def run_checker(checker: Checker, files: list[Path], root: Path) -> CheckerRun:

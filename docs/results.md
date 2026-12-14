@@ -11,12 +11,12 @@ Results recorded 2026-12-14 on Python 3.15.
 
 | Column | Version | Settings |
 |---|---|---|
-| ty | ty 1.4.0 (d4c667b08 2026-12-10) | defaults |
+| ty | ty 1.4.0 | defaults |
 | Pyrefly | pyrefly 1.5.3 | `default` preset |
-| mypy | mypy 2.4.1 (compiled: yes) | defaults |
+| mypy | mypy 2.4.1 | defaults |
 | Pyright | pyright 1.1.414 | defaults (`standard` mode) |
 | Zuban | zuban 0.11.2 | defaults (`zuban check`) |
-| ty + return inference | ty 1.4.0 (d4c667b08 2026-12-10) | `analysis.return-type-inference = "always"` |
+| ty + return inference | ty 1.4.0 | `analysis.return-type-inference = "always"` |
 | Pyrefly basic preset | pyrefly 1.5.3 | `basic` preset (what Pyrefly uses when it finds no configuration) |
 | Zuban mypy mode | zuban 0.11.2 | `zuban mypy` (mypy-compatible mode) |
 | basedpyright | basedpyright 1.40.2 | defaults (`recommended` mode); in maintenance mode since 2026-11-24 |

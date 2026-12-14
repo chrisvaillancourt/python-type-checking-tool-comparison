@@ -55,3 +55,17 @@ def test_run_checker_reports_unparseable_output_as_a_checker_error(tmp_path: Pat
     )
     with pytest.raises(CheckerError, match="could not parse"):
         run_checker(json_checker, [Path("case.py")], tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("printed", "expected"),
+    [
+        ("ty 1.4.0 (d4c667b08 2026-12-10)", "ty 1.4.0"),
+        ("ty 1.4.0", "ty 1.4.0"),
+        ("mypy 2.4.1 (compiled: yes)", "mypy 2.4.1"),
+        ("pyrefly 1.5.3", "pyrefly 1.5.3"),
+    ],
+)
+def test_version_keeps_only_the_name_and_number(printed: str, expected: str) -> None:
+    """Build details differ between platforms (ty's macOS build adds a hash and date)."""
+    assert checkers.normalize_version(printed) == expected

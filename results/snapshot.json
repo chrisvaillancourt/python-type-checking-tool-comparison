@@ -6,7 +6,7 @@
       "label": "ty",
       "group": "core",
       "settings": "defaults",
-      "version": "ty 1.4.0 (d4c667b08 2026-12-10)"
+      "version": "ty 1.4.0"
     },
     "pyrefly": {
       "label": "Pyrefly",
@@ -18,7 +18,7 @@
       "label": "mypy",
       "group": "core",
       "settings": "defaults",
-      "version": "mypy 2.4.1 (compiled: yes)"
+      "version": "mypy 2.4.1"
     },
     "pyright": {
       "label": "Pyright",
@@ -36,7 +36,7 @@
       "label": "ty + return inference",
       "group": "variant",
       "settings": "`analysis.return-type-inference = \"always\"`",
-      "version": "ty 1.4.0 (d4c667b08 2026-12-10)"
+      "version": "ty 1.4.0"
     },
     "pyrefly-basic": {
       "label": "Pyrefly basic preset",
